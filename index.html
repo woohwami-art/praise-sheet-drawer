@@ -1406,9 +1406,10 @@
   /* ══ v6.3(2차): 태블릿 가로 한꺼번에 보기 — 상단 바 1~2줄 압축 + '가로 나란히·맞춤' 카드 전체 화면 맞춤 ══ */
   @media (min-width: 768px) {
     /* 행 래퍼(.fs-row)를 펼쳐(display:contents) 모두 한 줄 흐름으로 — 폭이 모자라면 자연스럽게 다음 줄로 */
-    #mvBar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    #mvBar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; }
     #mvBar > .fs-row { display: contents; }
-    #mvBar > .fs-row > .fs-title-wrap { flex: 1 1 210px; }
+    #mvBar > .fs-row > .fs-title-wrap { flex: 1 1 150px; min-width: 0; overflow: hidden; }
+    #mvBar .fs-title { flex: 0 1 auto; min-width: 0; }
     #mvBar .mv-bulk-label { padding-left: 2px; }
   }
   /* 세로 공간에 맞춰 카드 폭이 줄어도 카드는 왼쪽 정렬(넘칠 때 가운데 정렬로 왼쪽이 잘리지 않게 safe center) */
@@ -1548,6 +1549,47 @@
     .bk-mode-warn { color: #FFC2BD; background: rgba(224, 108, 108, 0.18); border: 1px solid rgba(224, 108, 108, 0.5); }
   }
 
+  /* ══ v6.7: 태블릿 가로 '한꺼번에 보기 · 가로 나란히' — 한 화면에 3곡 꽉 차게 · 초슬림 카드 · 자유 가로 스크롤 ══ */
+  /* 1) 보기 수 칩 [2곡][3곡][4곡][전체 맞춤] — 휴대폰(＜768px)에서는 숨겨 기존 배치 그대로 */
+  #mvColsGroup { display: none; }
+  .mv-cols-btn { font-size: 13px; padding: 0 8px; }
+  .mv-cols-btn.active { background: #FFD684; color: #1C2331; }
+  .mv-imm-btn { font-size: 16px; }
+  @media (min-width: 768px) {
+    #mvColsGroup { display: flex; }
+    /* 칩이 늘어난 만큼 상단 바 간격을 살짝 줄여 1280 가로에서도 한 줄에 들어가게 */
+    #mvBar .mv-bulk-label { display: none; }
+    #mvBar .fs-mode-toggle { padding: 0 9px; }
+    #mvBar .mv-layout-btn { padding: 0 8px; }
+  }
+  /* 2) 카드 안쪽 여백·헤더·하단 안내를 압축해 악보 영역을 최대로 */
+  #mvBody.mv-compact { padding: 4px 6px; }
+  #mvInner.mv-compact { gap: 6px; }
+  #mvBody.mv-compact .mv-song { border-radius: 8px; }
+  #mvBody.mv-compact .mv-head { padding: 3px 5px; gap: 4px; min-height: 0; }
+  #mvBody.mv-compact .mv-num { min-width: 20px; width: 20px; height: 20px; border-radius: 5px; font-size: 11px; }
+  #mvBody.mv-compact .mv-titles { flex-direction: row; align-items: center; gap: 4px; overflow: hidden; }
+  #mvBody.mv-compact .mv-title { flex: 0 1 auto; min-width: 0; font-size: 13.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: normal; overflow-wrap: normal; }
+  #mvBody.mv-compact .mv-keybadge { flex: 0 0 auto; align-self: center; flex-wrap: nowrap; padding: 0 5px; font-size: 12.5px; line-height: 1.5; white-space: nowrap; gap: 3px; }
+  #mvBody.mv-compact .mv-keybadge .ks-svg { height: 14px; width: auto; }
+  #mvBody.mv-compact .mv-orig { font-size: 9px; }
+  #mvBody.mv-compact .mv-keysig-tag { display: none; }
+  #mvBody.mv-compact .mv-keys { gap: 2px; }
+  #mvBody.mv-compact .mv-key-btn { min-width: 30px; min-height: 30px; padding: 0 4px; font-size: 13.5px; border-radius: 7px; }
+  #mvBody.mv-compact .mv-content { padding: 3px 4px 4px; }
+  #mvBody.mv-compact .mv-sheet-note { display: none; }
+  #mvBody.mv-compact .mv-sheet-frame { border-radius: 3px; }
+  /* 3) 3곡 꽉 찬 배치: 카드가 화면 세로보다 길면 카드 안에서만 세로 스크롤 · 가로는 강제 스냅 없는 자유 스크롤 */
+  #mvBody.mv-fixed { overflow-x: auto; overflow-y: hidden; scroll-snap-type: none; scroll-behavior: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+  #mvBody.mv-fixed #mvInner.cols { align-items: flex-start; justify-content: flex-start; }
+  #mvBody.mv-fixed .mv-song { max-height: var(--mv-h, none); display: flex; flex-direction: column; }
+  #mvBody.mv-fixed .mv-head { flex: 0 0 auto; }
+  #mvBody.mv-fixed .mv-content { flex: 0 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  /* 4) 터치 순수 전체화면(상단 바 숨김): 카드 머리까지 숨겨 악보가 화면 끝까지 차게 — 번호 칩만 작게 겹침 */
+  #mvBody.mv-fixed .mv-song { position: relative; }
+  #fsViewer.mv-ui-hidden #mvBody.mv-fixed .mv-head { display: none; }
+  #fsViewer.mv-ui-hidden #mvBody.mv-fixed .mv-song::before { content: attr(data-mv-idx); position: absolute; top: 3px; left: 3px; z-index: 2; min-width: 20px; height: 20px; border-radius: 5px; background: rgba(31, 58, 95, 0.82); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+
 </style>
 </head>
 <body>
@@ -1568,7 +1610,7 @@
     </svg>
     <div class="hero-top">
       <div>
-        <h1>물댐 찬양 <small class="version-tag">v6.6</small> <small class="content-tag" id="contentTag">빈 앱 · 기기 보관</small></h1>
+        <h1>물댐 찬양 <small class="version-tag">v6.7</small> <small class="content-tag" id="contentTag">빈 앱 · 기기 보관</small></h1>
         <p class="hero-sub" id="summaryText">코드별로 분류된 찬양곡을 바로 찾아보세요</p>
       </div>
       <div class="hero-actions">
@@ -1897,7 +1939,7 @@
 <!-- Local image manager -->
 <div class="modal-backdrop" id="assetsModal"><div class="modal">
   <div class="modal-head"><h2>악보 이미지 관리</h2><button class="btn-ghost" type="button" data-close="assetsModal">닫기</button></div>
-  <p class="asset-help">v6.6에는 기본 악보가 없어요. 내 악보 사진은 곡 상세의 ‘수정’에서 바꿀 수 있어요.</p>
+  <p class="asset-help">v6.7에는 기본 악보가 없어요. 내 악보 사진은 곡 상세의 ‘수정’에서 바꿀 수 있어요.</p>
   <label class="btn-primary asset-file">원본 이미지 여러 장 연결<input id="assetFiles" type="file" accept="image/jpeg,.jpg,.jpeg" multiple></label>
   <label class="std-toggle" for="assetStdToggle"><input type="checkbox" id="assetStdToggle" checked> 자동 표준화 (흰 배경·선명하게)</label>
   <label class="std-toggle std-toggle-strong" for="assetStdStrong"><input type="checkbox" id="assetStdStrong"> 강하게 보정 (이미 밝은 사진도 선명하게)</label>
@@ -2081,11 +2123,18 @@
         <button type="button" id="mvLayoutCols" class="fs-btn mv-layout-btn" aria-pressed="true">가로 나란히</button>
         <button type="button" id="mvLayoutRows" class="fs-btn mv-layout-btn" aria-pressed="false">세로 이어 보기</button>
       </div>
+      <div class="fs-group" id="mvColsGroup" role="group" aria-label="한 화면에 보기">
+        <button type="button" id="mvCols2" class="fs-btn mv-cols-btn" data-mv-cols="2" aria-pressed="false" aria-label="한 화면에 2곡">2곡</button>
+        <button type="button" id="mvCols3" class="fs-btn mv-cols-btn active" data-mv-cols="3" aria-pressed="true" aria-label="한 화면에 3곡 꽉 차게">3곡</button>
+        <button type="button" id="mvCols4" class="fs-btn mv-cols-btn" data-mv-cols="4" aria-pressed="false" aria-label="한 화면에 4곡">4곡</button>
+        <button type="button" id="mvColsAll" class="fs-btn mv-cols-btn" data-mv-cols="0" aria-pressed="false" aria-label="전체 맞춤 (세로에 맞춰 줄이기)">전체 맞춤</button>
+      </div>
       <div class="fs-group" aria-label="확대 축소">
         <button type="button" id="mvMinus" class="fs-btn" aria-label="축소">−</button>
         <button type="button" id="mvFit" class="fs-btn fs-fit">맞춤</button>
         <button type="button" id="mvPlus" class="fs-btn" aria-label="확대">+</button>
       </div>
+      <button type="button" id="mvImmBtn" class="fs-btn mv-imm-btn" aria-label="상단 바를 숨기고 화면 가득 보기" title="상단 바를 숨기고 화면 가득 보기">⛶</button>
     </div>
     <div class="fs-row">
       <div class="fs-group" id="mvBulkGroup" aria-label="일괄 전조">
@@ -2283,7 +2332,7 @@
       <b>보내기 전에 확인해 주세요.</b> 아래 5가지 항목만 Google 설문으로 전송됩니다. 이름·연락처·기도제목·곡 데이터는 자동으로 붙지 않아요. 이 앱은 아무것도 자동으로 보내지 않으며, 버튼을 눌러 직접 보낼 때만 전달돼요. 설문은 Google 설문(Forms)으로 전송되며 Google 개인정보 처리 정책이 적용됩니다. 이름·연락처를 요구하지 않는 자발적 의견이에요(완전 익명이라고 약속하지 않아요).
       <ul class="fb-list" style="list-style:none;padding-left:0;">
         <li>① 문의 유형(고정 선택지) — 아래에서 고르기</li>
-        <li>② 앱 버전(자동 입력) — <span id="fbVersion">v6.6</span></li>
+        <li>② 앱 버전(자동 입력) — <span id="fbVersion">v6.7</span></li>
         <li>③ 화면 이름(고정 목록만 — 곡 제목·팀 이름 없음) — 아래에서 고르기</li>
         <li>④ 내용(내가 직접 쓴 글 · 최대 500자 · 설문 주소에 미리 채우지 않음)</li>
         <li>⑤ 확인 체크박스(필수) — “이름·연락처·기도제목 등 개인정보를 적지 않았습니다.”</li>
@@ -2493,7 +2542,7 @@
   // 백업 JSON 만들기·검사하기 (localStorage 값은 문자열 그대로 보존)
   const BACKUP_APP = 'praise-sheet-drawer';
   const BACKUP_VERSION = 3;
-  const APP_VERSION = '6.6'; // v5.6: 백업 JSON에 앱 버전 메타데이터 포함 (기존 파일 복원은 그대로 허용) · v5.7: 기도제목·메모(notes) 추가 · v5.8: 🎧 가이드 음원·콘티 연속 재생 플레이어 · v5.9: 전조 후 이전 화면 복귀 · 한꺼번에 보기 · 커스텀 곡 ChordPro·오버레이 편집 · 묶음 곡 추가 검색
+  const APP_VERSION = '6.7'; // v5.6: 백업 JSON에 앱 버전 메타데이터 포함 (기존 파일 복원은 그대로 허용) · v5.7: 기도제목·메모(notes) 추가 · v5.8: 🎧 가이드 음원·콘티 연속 재생 플레이어 · v5.9: 전조 후 이전 화면 복귀 · 한꺼번에 보기 · 커스텀 곡 ChordPro·오버레이 편집 · 묶음 곡 추가 검색
   // v5.7 콘텐츠 갱신(2026.12.29): 기능 변경 없이 악보 16곡(새 4곡 추가 + 믿음으로 서리라 악보 교체) — 앱 버전은 v5.7 그대로
   const CONTENT_VERSION = '2026.12.30';
   const SHEET_COUNT = 0;
@@ -3575,7 +3624,7 @@
     const major = parseInt(sv.split('.')[0], 10);
     if (!sv) errors.push('schemaVersion이 없어요.');
     else if (isNaN(major) || major < 6) errors.push('지원하지 않는 스키마 버전이에요: ' + sv.slice(0, 16));
-    else if (major > 6) errors.push('이 앱(v6.6)보다 새로운 버전의 패키지예요(' + sv.slice(0, 16) + ') · 앱을 업데이트한 뒤 가져와 주세요.');
+    else if (major > 6) errors.push('이 앱(v6.7)보다 새로운 버전의 패키지예요(' + sv.slice(0, 16) + ') · 앱을 업데이트한 뒤 가져와 주세요.');
     const clean = { schemaVersion: sv, kind: SHARE_KIND, title: typeof obj.title === 'string' ? obj.title.trim().slice(0, 60) : '', packageId: typeof obj.packageId === 'string' ? obj.packageId.slice(0, 64) : '', exportedAt: typeof obj.exportedAt === 'string' ? obj.exportedAt.slice(0, 40) : '', allow: {}, copyrightConfirm: {}, songs: [], conti: null, ignoredCount: 0 };
     if (obj.allow && typeof obj.allow === 'object' && !Array.isArray(obj.allow)) {
       ['titles', 'keys', 'tempo', 'topics', 'structure', 'flowNotes', 'links', 'overlayCoordinates', 'chordpro', 'lyrics', 'images'].forEach(k => { clean.allow[k] = obj.allow[k] === true; });
@@ -4546,7 +4595,7 @@
     fsState.song = song;
     fsState.zoom = 1;
     // v5.9: 이 전체화면을 닫았을 때 드러날 아래 화면 — 'detail'(곡 상세) | 'worship'(예배 시작 화면)
-    fsState.origin = opts.origin === 'worship' ? 'worship' : 'detail';
+    fsState.origin = opts.origin === 'worship' ? 'worship' : (opts.origin === 'multiview' ? 'multiview' : 'detail');
     fsMode = 'single';
     psdAddLayer('fsViewer');
     saveLastView(song, (detailSong && detailSong.id === song.id) ? detailView : '', true);
@@ -4584,6 +4633,8 @@
   }
 
   function closeFullscreen() {
+    // v6.7: 한꺼번에 보기에서 연 '곡 하나 단독 보기'면 전체화면을 닫지 않고 한꺼번에 보기로 한 단계만 돌아간다
+    if (mvSolo !== null && fsState.open && fsMode === 'single') { exitMvSolo(); return; }
     const viewer = document.getElementById('fsViewer');
     const lastSong = fsState.song;
     const wasOpen = fsState.open;
@@ -4872,7 +4923,11 @@
   let fsMode = 'single';   // 'single' | 'multi'
   let mvLayout = (window.innerWidth >= 768) ? 'cols' : 'rows'; // 'cols' 가로 나란히 | 'rows' 세로 이어 보기
   let mvZoom = 1;
+  let mvCols = 3;   // v6.7: 한 화면에 꽉 채울 곡 수 (2·3·4, 0 = 전체 맞춤) — 태블릿 가로 나란히 기본 3곡
   let mvEntries = [];
+  let mvSolo = null;        // v6.7: 한꺼번에 보기에서 연 '곡 하나 단독 보기' 곡 id (아니면 null)
+  let mvSoloScroll = 0;     // 단독 보기에서 돌아올 때 되돌릴 한꺼번에 보기의 가로 스크롤 위치(px)
+  let mvSoloPrevOrigin = null;
 
   function getMultiEntries() {
     return getValidSetlist().map(song => ({ song, key: getSavedKey(song) }));
@@ -4894,6 +4949,7 @@
 
   function setFsMode(mode) {
     if (!fsState.open) { fsMode = 'single'; return; }
+    if (mode === 'multi' && mvSolo !== null) { exitMvSolo(); return; }   // v6.7: 단독 보기에서 '한꺼번에 보기' → 아까 그 자리로
     fsMode = mode === 'multi' ? 'multi' : 'single';
     applyFsModeUI();
     try { v63ClearImmersive(); } catch (e) {}
@@ -4908,15 +4964,35 @@
     updateKeyLockUI();
   }
 
-  function mvBaseWidth(n) {
+  // v6.7: #mvBody 안쪽 좌우 패딩을 뺀 가용 가로폭 · 카드 사이 간격
+  function mvAvailWidth() {
     const body = document.getElementById('mvBody');
-    const cw = Math.max(240, (body && body.clientWidth ? body.clientWidth : 380) - 20);
-    if (mvLayout === 'rows') return Math.min(cw, 760);
+    if (!body) return 380;
+    const cs = getComputedStyle(body);
+    return Math.max(200, body.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
+  }
+  function mvGapPx() {
+    const inner = document.getElementById('mvInner');
+    if (!inner) return 6;
+    const g = parseFloat(getComputedStyle(inner).columnGap);
+    return isFinite(g) ? g : 6;
+  }
+  function mvBaseWidth(n) {
+    const avail = mvAvailWidth();
+    if (mvLayout === 'rows') return Math.min(avail, 760);
+    // v6.7: 태블릿 가로 '가로 나란히' — 고른 수(기본 3곡)만큼 가로폭을 꼭 나눠 화면을 꽉 채운다.
+    //      세로가 길어도 4~5곡으로 다시 작아지지 않고, 넘치는 세로는 카드 안에서만 스크롤한다.
+    if (window.innerWidth >= 768 && mvCols >= 2) {
+      if (n <= 1) return Math.min(avail, 760);
+      const gap = mvGapPx();
+      const k = Math.min(n, mvCols);
+      return Math.max(120, (avail - gap * (k - 1)) / k);
+    }
+    // 휴대폰 가로 나란히 · '전체 맞춤'(mvCols = 0): 예전처럼 세로에 맞춰 폭을 제한
     let w;
-    if (n <= 1) w = Math.min(cw, 760);
-    else if (n === 2) w = Math.max(300, (cw - 10) / 2);
-    else w = Math.max(300, (cw - 20) / 3);
-    // v6.3: '가로 나란히 + 맞춤' — 카드(제목·키 머리 + 악보 전체 + 안내문)가 세로로도 한 화면에 들어오는 폭으로 제한
+    if (n <= 1) w = Math.min(avail, 760);
+    else if (n === 2) w = Math.max(300, (avail - 10) / 2);
+    else w = Math.max(300, (avail - 20) / 3);
     const fit = mvFitHeightWidth();
     if (fit > 0) w = Math.min(w, Math.max(150, fit * 0.985));
     return w;
@@ -4954,19 +5030,58 @@
     });
     return isFinite(best) ? best : 0;
   }
+  function mvBodyAvailH(body) {
+    if (!body) return 0;
+    const bs = getComputedStyle(body);
+    return Math.max(120, Math.floor(body.clientHeight - (parseFloat(bs.paddingTop) || 0) - (parseFloat(bs.paddingBottom) || 0)));
+  }
   function applyMvWidths() {
     const inner = document.getElementById('mvInner');
     if (!inner) return;
+    const body = document.getElementById('mvBody');
     const n = mvEntries.length || 1;
-    let w = Math.max(1, Math.round(mvBaseWidth(n) * mvZoom));
+    const compact = mvLayout === 'cols' && window.innerWidth >= 768;
+    const fixed = compact && mvCols >= 2;
+    // v6.7: 태블릿 가로 나란히 = 초슬림 카드(mv-compact) · 고른 수 꽉 찬 배치(mv-fixed: 카드 안 세로 스크롤 + 자유 가로 스크롤)
+    if (body) { body.classList.toggle('mv-compact', compact); body.classList.toggle('mv-fixed', fixed); }
+    inner.classList.toggle('mv-compact', compact);
+    if (body) inner.style.setProperty('--mv-h', mvBodyAvailH(body) + 'px');
+    let w = Math.max(1, Math.round(mvBaseWidth(n) * mvZoom * 100) / 100);
     inner.style.setProperty('--mv-w', w + 'px');
     // v6.3: 카드 머리(제목·조표 태그)의 줄바꿈은 카드 폭에 따라 달라진다 → 폭을 정한 뒤 다시 재어 안정될 때까지 한두 번 더 맞춘다
     for (let i = 0; i < 5; i++) {
-      const w2 = Math.max(1, Math.round(mvBaseWidth(n) * mvZoom));
+      const w2 = Math.max(1, Math.round(mvBaseWidth(n) * mvZoom * 100) / 100);
       if (w2 === w) break;
       w = w2;
       inner.style.setProperty('--mv-w', w + 'px');
     }
+    // v6.7: 상단 바 숨김 · 화면 회전으로 세로 여유가 바뀌면 카드 최대 높이(--mv-h)도 다시 맞춘다
+    if (body && fixed) {
+      const availH = mvBodyAvailH(body);
+      const cur = parseFloat(inner.style.getPropertyValue('--mv-h')) || 0;
+      if (Math.abs(availH - cur) > 1) inner.style.setProperty('--mv-h', availH + 'px');
+    }
+  }
+  // v6.7: 보기 수 칩 [2곡][3곡][4곡][전체 맞춤] — 기본 3곡, '전체 맞춤'(0)만 세로에 맞춰 줄인다
+  function syncMvColsUi() {
+    const ids = { 2: 'mvCols2', 3: 'mvCols3', 4: 'mvCols4', 0: 'mvColsAll' };
+    Object.keys(ids).forEach(k => {
+      const b = document.getElementById(ids[k]);
+      if (!b) return;
+      const on = String(mvCols) === k;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setMvCols(v) {
+    const nv = (v === 2 || v === 3 || v === 4) ? v : 0;
+    if (mvCols === nv && mvLayout === 'cols') return;
+    mvCols = nv;
+    mvLayout = 'cols';
+    mvZoom = 1;
+    renderMultiView();
+    const b = document.getElementById('mvBody');
+    if (b) { b.scrollTop = 0; b.scrollLeft = 0; }
   }
   function setMvZoom(z) {
     mvZoom = Math.min(3, Math.max(1, Math.round(z * 100) / 100));
@@ -4980,6 +5095,98 @@
     setMvZoom(next);
   }
 
+  // ══ v6.7: 한꺼번에 보기에서 곡 카드 탭 → 그 곡 하나만 단독 전체화면 → 키 변경 → 그 자리로 복귀 ══
+  function openMvSolo(songId) {
+    if (!fsState.open || fsMode !== 'multi' || mvSolo !== null) return;
+    const entry = mvEntryBySong(songId);
+    if (!entry || !entry.song || !entry.song.sheetUrl) return;
+    const body = document.getElementById('mvBody');
+    mvSoloScroll = body ? Math.round(body.scrollLeft) : 0;
+    mvSoloPrevOrigin = fsState.origin;
+    mvSolo = songId;
+    try { v63ImmersiveHintHide(); } catch (e) {}
+    openFullscreen(entry.song, { origin: 'multiview' });
+    psdAddLayer('fsSolo');
+  }
+  function exitMvSolo() {
+    if (mvSolo === null) return;
+    const scroll = mvSoloScroll;
+    mvSolo = null;
+    psdRemoveLayer('fsSolo');
+    const v = document.getElementById('fsViewer');
+    if (v) { v.classList.remove('bar-hidden'); v.classList.remove('mv-ui-hidden'); }
+    const fbody = document.getElementById('fsBody');
+    if (fbody) { fbody.scrollTop = 0; fbody.scrollLeft = 0; }
+    try { resetFsSwipeVisual(); } catch (e) {}
+    fsState.song = null;
+    fsState.origin = (mvSoloPrevOrigin === 'worship') ? 'worship' : 'detail';
+    mvSoloPrevOrigin = null;
+    fsMode = 'multi';
+    applyFsModeUI();
+    try { renderMultiView(); } catch (e) {}
+    const body = document.getElementById('mvBody');
+    if (body) { body.scrollTop = 0; body.scrollLeft = scroll; }
+    requestAnimationFrame(() => {
+      try {
+        const b = document.getElementById('mvBody');
+        if (b && fsState.open && fsMode === 'multi' && mvSolo === null) { b.scrollLeft = scroll; applyMvWidths(); }
+      } catch (e) {}
+    });
+    try { updateKeyLockUI(); } catch (e) {}
+    try { updateWorshipWake(); } catch (e) {}
+  }
+  // 한꺼번에 보기 카드 탭 판정 — ① 상단 바가 숨겨진 상태면 첫 탭은 상단 바 표시 ② 보이는 상태에서 곡 카드(악보 이미지)를
+  // 톡 치면 그 곡만 단독 전체화면 ③ 8px 넘게 밀었으면(가로 스크롤·드래그) 아무 일도 하지 않는다
+  function v67MvTapAction(target) {
+    const v = document.getElementById('fsViewer');
+    if (!v || !v.classList.contains('open') || fsMode !== 'multi' || mvSolo !== null) return;
+    if (v.classList.contains('mv-ui-hidden')) { v63ToggleChrome('multi'); return; }
+    if (!v63CanToggleChrome(target)) return;
+    const card = target && target.closest ? target.closest('#mvInner .mv-song') : null;
+    if (!card) return;
+    if (!card.querySelector('.mv-sheet-frame')) return;
+    openMvSolo(card.getAttribute('data-mv-song'));
+  }
+  function v67BindMvTap(el) {
+    if (!el || el.__v67TapBound) return;
+    el.__v67TapBound = true;
+    const MOVE = 8;
+    let t = null;
+    el.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) t = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now(), moved: false };
+      else t = null;
+    }, { passive: true });
+    el.addEventListener('touchmove', (e) => {
+      if (!t) return;
+      if (Math.hypot(e.touches[0].clientX - t.x, e.touches[0].clientY - t.y) > MOVE) t.moved = true;
+    }, { passive: true });
+    el.addEventListener('touchcancel', () => { t = null; }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      if (!t) return;
+      const s = t; t = null;
+      if (e.changedTouches.length !== 1) return;
+      const tt = e.changedTouches[0];
+      if (s.moved || Math.hypot(tt.clientX - s.x, tt.clientY - s.y) > MOVE || Date.now() - s.at > 500) return;
+      v67MvTapAction(e.target);
+    }, { passive: true });
+    let p = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      p = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!p || e.pointerId !== p.id) return;
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > MOVE) p.moved = true;
+    });
+    el.addEventListener('pointerup', (e) => {
+      if (!p || e.pointerId !== p.id) return;
+      const s = p; p = null;
+      if (s.moved || Math.hypot(e.clientX - s.x, e.clientY - s.y) > MOVE) return;
+      v67MvTapAction(e.target);
+    });
+    el.addEventListener('pointercancel', () => { p = null; });
+  }
   function mvDims(song, cfg) {
     if (cfg && cfg.w && cfg.h) return [cfg.w, cfg.h];
     const d = SHEET_DIMS[song.assetPath || song.sheetUrl];
@@ -5020,11 +5227,12 @@
     } else {
       bodyHtml = `<p class="mv-empty">표시할 가사·악보가 없어요.</p>`;
     }
-    return `<section class="mv-song" data-mv-song="${escapeHtml(song.id)}">`
+    const tipTag = escapeHtml(keySigTagText(song, key));
+    return `<section class="mv-song" data-mv-song="${escapeHtml(song.id)}" data-mv-idx="${idx + 1}" title="${tipTag}">`
       + `<div class="mv-head">`
       + `<span class="mv-num">${idx + 1}</span>`
-      + `<div class="mv-titles"><span class="mv-title">${escapeHtml(song.title)}</span>`
-      + `<span class="mv-keybadge${transposed ? ' transposed' : ''}">${mvKeyBadgeHtml(song, key)}</span>`
+      + `<div class="mv-titles"><span class="mv-title" title="${escapeHtml(song.title)}">${escapeHtml(song.title)}</span>`
+      + `<span class="mv-keybadge${transposed ? ' transposed' : ''}" title="${tipTag}">${mvKeyBadgeHtml(song, key)}</span>`
       + `<span class="mv-keysig-tag">${escapeHtml(keySigTagText(song, key))}</span></div>`
       + `<div class="mv-keys" role="group" aria-label="${escapeHtml(song.title)} 키 변경">`
       + `<button type="button" class="mv-key-btn" data-mv-key="${escapeHtml(song.id)}" data-dir="-1" aria-label="${escapeHtml(song.title)} 반음 내리기"${keyLocked ? ' disabled' : ''}>−1</button>`
@@ -5066,6 +5274,7 @@
     const rowsBtn = document.getElementById('mvLayoutRows');
     if (colsBtn) { colsBtn.classList.toggle('active', mvLayout === 'cols'); colsBtn.setAttribute('aria-pressed', mvLayout === 'cols' ? 'true' : 'false'); }
     if (rowsBtn) { rowsBtn.classList.toggle('active', mvLayout === 'rows'); rowsBtn.setAttribute('aria-pressed', mvLayout === 'rows' ? 'true' : 'false'); }
+    syncMvColsUi();
     applyMvWidths();
     bindMvSheetDims();
     mvEntries.forEach(paintMvOverlayFor);
@@ -5090,9 +5299,11 @@
     if (badge) {
       badge.classList.toggle('transposed', transposed);
       badge.innerHTML = mvKeyBadgeHtml(song, key);
+      badge.setAttribute('title', keySigTagText(song, key));
     }
     const mvTag = sec.querySelector('.mv-keysig-tag');
     if (mvTag) mvTag.textContent = keySigTagText(song, key);
+    sec.setAttribute('title', keySigTagText(song, key));
     const cfg = getOverlayCfg(song);
     const note = sec.querySelector('.mv-sheet-note');
     if (note) note.textContent = mvNoteHtml(song, key, cfg);
@@ -5135,6 +5346,11 @@
     on('mvClose', () => closeFullscreen());
     on('mvLayoutCols', () => { if (mvLayout !== 'cols') { mvLayout = 'cols'; renderMultiView(); } });
     on('mvLayoutRows', () => { if (mvLayout !== 'rows') { mvLayout = 'rows'; renderMultiView(); } });
+    on('mvCols2', () => setMvCols(2));
+    on('mvCols3', () => setMvCols(3));
+    on('mvCols4', () => setMvCols(4));
+    on('mvColsAll', () => setMvCols(0));
+    on('mvImmBtn', () => v63ToggleChrome('multi'));
     on('mvMinus', () => stepMvZoom(-1));
     on('mvPlus', () => stepMvZoom(1));
     on('mvFit', () => setMvZoom(1));
@@ -5320,6 +5536,7 @@
     return getSetlist().filter(id => map.has(id)).map(id => map.get(id));
   }
   function getFsNavInfo() {
+    if (mvSolo !== null) return null;   // v6.7: 한꺼번에 보기에서 연 단독 보기는 그 곡 하나만 — ◀▶·스와이프 곡 이동 없음
     const list = getValidSetlist();
     const s = fsState.song;
     const idx = s ? list.findIndex(x => x.id === s.id) : -1;
@@ -6043,6 +6260,7 @@
     psdScheduleSync();
   }
   function psdCloseLayerUI(id) {
+    if (id === 'fsSolo') { if (mvSolo !== null) exitMvSolo(); return; }
     if (id === 'fsViewer') { if (fsState.open) closeFullscreen(); return; }
     if (id === 'medleyFs') { if (medleyFsOpen) hideMedleyFs(); return; }
     const el = document.getElementById(id);
@@ -7019,7 +7237,7 @@
         <label class="bk-radio" for="bkModeOverwrite"><input type="radio" name="bkRestoreMode" id="bkModeOverwrite" value="overwrite"> <span><b>덮어쓰기</b> (내 기기 전체 복원) — 같은 항목을 백업 내용으로 바꿔요.</span></label>
         <p class="bk-mode-warn" id="bkOverwriteWarn" hidden>⚠️ 덮어쓰기는 내 기기에 있는 같은 곡의 가사·악보·키 설정을 백업 내용으로 바꿔요. 필요할 때만 골라 주세요.</p>
       </div>
-      <label class="bk-file-label" for="bkFile">복원할 .json 백업 파일을 골라 주세요 (v5.6~v6.6 백업·공유용 백업 그대로 복원돼요 · 악보 이미지는 IndexedDB로 저장)</label>
+      <label class="bk-file-label" for="bkFile">복원할 .json 백업 파일을 골라 주세요 (v5.6~v6.7 백업·공유용 백업 그대로 복원돼요 · 악보 이미지는 IndexedDB로 저장)</label>
       <input type="file" id="bkFile" class="bk-file" accept=".json,application/json">
       <div id="bkError"></div>
       <div id="bkPreview"></div>
@@ -8687,7 +8905,7 @@
     if(typeof originalMarkup!=='string'||!marker.test(originalMarkup)){showToast('HTML 내장 저장에 실패했어요. 원본 파일을 확인해 주세요.');return;}
     const html=originalMarkup.replace(marker,()=> 'const EMBEDDED_SHEETS = '+JSON.stringify(assets)+';');
     const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
-    const a=document.createElement('a');a.href=url;a.download='praise-sheet-drawer-v6.6-embedded.html';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},1800);
+    const a=document.createElement('a');a.href=url;a.download='praise-sheet-drawer-v6.7-embedded.html';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},1800);
     const embeddedCount=Object.keys(assets).length;
     showToast(embeddedCount
       ? '악보 이미지 '+embeddedCount+'장만 내장한 HTML을 만들었어요. 키·콘티·메모·사용자 곡은 JSON 백업으로 따로 보관하세요.'
@@ -11368,7 +11586,7 @@
   }
   function initV63Immersive() {
     const mvBody = document.getElementById('mvBody');
-    if (mvBody) v63BindTapToggle(mvBody, 'multi');
+    if (mvBody) v67BindMvTap(mvBody);
     const mfsBody = document.getElementById('mfsBody');
     if (mfsBody) v63BindTapToggle(mfsBody, 'medley');
     v63SyncImmersive();
@@ -11383,7 +11601,7 @@
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        try { if (fsState.open && typeof fsMode !== 'undefined' && fsMode !== 'multi') updateFsFit(); } catch (e) {}
+        try { if (fsState.open && typeof fsMode !== 'undefined') { if (fsMode === 'multi') applyMvWidths(); else updateFsFit(); } } catch (e) {}
       });
     };
     if (typeof ResizeObserver !== 'undefined') {
