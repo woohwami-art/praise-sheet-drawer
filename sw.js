@@ -1,5 +1,5 @@
-/* 물댐 찬양 v6.8 — Service Worker (오프라인 앱 셸 · 지연 업데이트) */
-const CACHE_NAME = 'praise-sheet-pwa-v6.8-1';
+/* 물댐 찬양 v6.9 — Service Worker (오프라인 앱 셸 · 지연 업데이트) */
+const CACHE_NAME = 'praise-sheet-pwa-v6.9-1';
 
 /* 프리캐시 목록: 앱 셸(index/manifest/privacy) 4 + 아이콘 5 + 파비콘 1 = 10개 · 내장 악보 이미지 0장 */
 const PRECACHE_URLS = [
@@ -28,7 +28,7 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
-/* activate: 이전 캐시(v5.1~v6.7 · 악보 이미지 포함)를 모두 삭제하고 열린 페이지를 바로 제어 */
+/* activate: 이전 캐시(v5.1~v6.8 · 악보 이미지 포함)를 모두 삭제하고 열린 페이지를 바로 제어 */
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  /* v6.0~v6.8: 예전 내장 악보 경로(/sheets/…)는 공개 배포물에서 제거됐다 — 브라우저 HTTP 캐시에 남은 사본도 내보내지 않는다 */
+  /* v6.0~v6.9: 예전 내장 악보 경로(/sheets/…)는 공개 배포물에서 제거됐다 — 브라우저 HTTP 캐시에 남은 사본도 내보내지 않는다 */
   if (/\/sheets\//.test(url.pathname)) {
     event.respondWith(new Response('Not Found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }));
     return;
