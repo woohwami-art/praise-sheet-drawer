@@ -1590,6 +1590,95 @@
   #fsViewer.mv-ui-hidden #mvBody.mv-fixed .mv-head { display: none; }
   #fsViewer.mv-ui-hidden #mvBody.mv-fixed .mv-song::before { content: attr(data-mv-idx); position: absolute; top: 3px; left: 3px; z-index: 2; min-width: 20px; height: 20px; border-radius: 5px; background: rgba(31, 58, 95, 0.82); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 
+  /* ══ v6.8: 묶음 찬양 전체화면(#medleyFs)을 예배 모드 '한꺼번에 보기'와 같은 화면·기능 구성으로 통일 ══ */
+  /* 1) 상단 바 — #mvBar 와 같은 한 줄 흐름(태블릿 ≥768px display:contents)으로 얇게 */
+  #mfsBar { background: rgba(13, 18, 27, 0.96); }
+  #mfsBar .fs-title-wrap { flex-wrap: wrap; row-gap: 2px; }
+  #mfsBar .fs-tools > .fs-btn { min-width: 44px; }
+  #mfsBar #mfsKeySigTag { flex: 0 1 auto; min-width: 0; max-width: 100%; font-size: 11px; padding: 1px 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mfs-view-mode-btn { font-size: 13.5px; padding: 0 9px; }
+  .mfs-view-mode-btn.active { background: #FFD684; color: #1C2331; }
+  .mfs-key-drawer-btn[aria-expanded="true"] { background: #FFD684; color: #1C2331; }
+  #mfsColsGroup { display: none; }
+  @media (min-width: 768px) {
+    #mfsBar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; }
+    #mfsBar > .fs-row { display: contents; }
+    #mfsBar > .fs-row > .fs-title-wrap { flex: 1 1 230px; min-width: 0; overflow: hidden; }
+    #mfsBar .fs-title { flex: 1 1 0; min-width: 0; max-width: 100%; }
+    #mfsColsGroup { display: flex; }
+    #mfsBar .mv-layout-btn { padding: 0 8px; }
+    #mfsBar .mfs-view-mode-btn { padding: 0 9px; }
+  }
+  /* 2) 🎹 12키 판은 접이식 서랍(#mfsKeyDrawer)에만 — 상단 바를 키우지 않는다 */
+  #mfsKeyDrawer { flex: 0 0 auto; background: #0D121B; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 6px 10px 8px; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4); }
+  #mfsKeyDrawer[hidden] { display: none !important; }
+  #mfsKeyDrawer .mfs-keys { display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  #mfsKeyDrawer .mfs-key-btn { min-height: 44px; }
+  /* 3) 본문(#mfsBody) — #mvBody 와 같은 카드 격자 · 초슬림 카드 · 자유 가로 스크롤 · 카드 안 세로 스크롤 */
+  #mfsBody { background: #0C1017; padding: 10px 10px calc(env(safe-area-inset-bottom) + 18px); overflow: auto; touch-action: pan-x pan-y; }
+  #mfsContent { --mv-w: 320px; max-width: none; margin: 0; display: flex; gap: 10px; align-items: flex-start; }
+  #mfsContent.rows { flex-direction: column; align-items: center; }
+  #mfsContent.cols { width: max-content; min-width: 100%; justify-content: flex-start; }
+  #fsViewer.solo-above { z-index: 120; }   /* v6.8: 묶음 전체화면(#medleyFs z110) 위에 열리는 단독 전체화면 */
+  #mfsBody.mv-compact { padding: 4px 6px; }
+  #mfsContent.mv-compact { gap: 6px; }
+  #mfsBody.mv-compact .mv-song { border-radius: 8px; }
+  #mfsBody.mv-compact .mv-head { padding: 3px 5px; gap: 4px; min-height: 0; }
+  #mfsBody.mv-compact .mv-num { min-width: 20px; width: 20px; height: 20px; border-radius: 5px; font-size: 11px; }
+  #mfsBody.mv-compact .mv-titles { flex-direction: row; align-items: center; gap: 4px; overflow: hidden; }
+  #mfsBody.mv-compact .mv-title { flex: 0 1 auto; min-width: 0; font-size: 13.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: normal; overflow-wrap: normal; }
+  #mfsBody.mv-compact .mv-keybadge { flex: 0 0 auto; align-self: center; flex-wrap: nowrap; padding: 0 5px; font-size: 12.5px; line-height: 1.5; white-space: nowrap; gap: 3px; }
+  #mfsBody.mv-compact .mv-keybadge .ks-svg { height: 14px; width: auto; }
+  #mfsBody.mv-compact .mv-orig { font-size: 9px; }
+  #mfsBody.mv-compact .mv-keysig-tag { display: none; }
+  #mfsBody.mv-compact .mfs-indiv { display: none; }
+  #mfsBody.mv-compact .mv-keys { gap: 2px; }
+  #mfsBody.mv-compact .mv-key-btn { min-width: 30px; min-height: 30px; padding: 0 4px; font-size: 13.5px; border-radius: 7px; }
+  #mfsBody.mv-compact .mfs-view-btn { min-width: 30px; min-height: 30px; padding: 0 4px; font-size: 13px; border-radius: 7px; }
+  #mfsBody.mv-compact .mv-content { padding: 3px 4px 4px; }
+  #mfsBody.mv-compact .mv-sheet-note { display: none; }
+  #mfsBody.mv-compact .mv-sheet-frame { border-radius: 3px; }
+  #mfsBody.mv-fixed { overflow-x: auto; overflow-y: hidden; scroll-snap-type: none; scroll-behavior: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+  #mfsBody.mv-fixed #mfsContent.cols { align-items: flex-start; justify-content: flex-start; }
+  #mfsBody.mv-fixed .mv-song { max-height: var(--mv-h, none); display: flex; flex-direction: column; }
+  #mfsBody.mv-fixed .mv-head { flex: 0 0 auto; }
+  #mfsBody.mv-fixed .mv-content { flex: 0 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #mfsBody.mv-fixed .mv-song { position: relative; }
+  #medleyFs.mfs-ui-hidden #mfsKeyDrawer { display: none !important; }
+  #medleyFs.mfs-ui-hidden #mfsBody { padding-top: calc(env(safe-area-inset-top) + 6px); padding-bottom: calc(env(safe-area-inset-bottom) + 6px); }
+  #medleyFs.mfs-ui-hidden #mfsBody.mv-fixed .mv-head { display: none; }
+  #medleyFs.mfs-ui-hidden #mfsBody.mv-fixed .mv-song::before { content: attr(data-mv-idx); position: absolute; top: 3px; left: 3px; z-index: 2; min-width: 20px; height: 20px; border-radius: 5px; background: rgba(31, 58, 95, 0.82); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  #medleyFs.mfs-cols #mfsJump { display: none; }
+  @media (max-width: 640px) {
+    /* 휴대폰: 묶음 단위로 한 줄씩 차지하지 않고 남는 폭에 나란히 흐르게 — 상단 바를 얇게 */
+    #mfsBar .fs-tools > .fs-group { flex: 0 0 auto; max-width: 100%; }
+    #mfsBar #mfsViewMode { flex: 1 1 100%; }
+    #mfsBar #mfsKeySigTag { display: none; }   /* 묶음 목표 키는 배지·키 칸에, 긴 조표 문구는 title 툴팁으로 */
+    #mfsBar #mfsLayoutGroup { display: none; }   /* 휴대폰은 언제나 세로 이어 보기 — 가로 나란히는 태블릿(≥768px)에서 */
+    #medleyFs:not(.mfs-mode-lyrics) #mfsFontGroup { display: none; }
+  }
+  /* 4) 카드 안 보기 전환(📝/🎼) · 개별 키 표시 — 흰 카드 위 색 */
+  .mfs-view-btn { appearance: none; flex: 0 0 auto; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: inherit; font-size: 14px; font-weight: 800; line-height: 1; min-width: 44px; min-height: 44px; border-radius: 9px; cursor: pointer; }
+  .mfs-view-btn:active { filter: brightness(0.95); }
+  .mv-keybadge.override { box-shadow: inset 0 0 0 1px #875512; }
+  .mfs-indiv { padding: 1px 6px; border-radius: 999px; border: 1px solid #875512; color: #6B430E; font-size: 10px; font-weight: 800; font-family: 'Pretendard', sans-serif; }
+  /* 5) 카드 안 가사·코드(선택한 구간만) — 밝은 카드(#FFFFFF)에 맞춘 글자색 · 글자 크기(A−/A+) 반영 */
+  #mfsContent .mv-song[data-view="score"] .mfs-lyrics-wrap { display: none; }
+  #mfsContent .mv-song[data-view="lyrics"] .mfs-sheet-wrap { display: none; }
+  #mfsContent .mfs-sheet-wrap { margin: 0; }
+  #mfsContent .mfs-lyrics-wrap { background: #FFFFFF; color: #182639; border: 1px solid #DCE4E9; border-radius: 8px; padding: 8px 8px 6px; overflow: hidden; }
+  #mfsContent .mfs-lyr-line { font-size: calc(15px * var(--mfs-scale, 1)); font-weight: 600; line-height: 1.5; color: #182639; margin: 2px 0 4px; word-break: keep-all; overflow-wrap: anywhere; }
+  #mfsContent .mfs-sec { margin: 6px 0 3px; }
+  #mfsContent .mfs-sec-tag { font-size: calc(11px * var(--mfs-scale, 1)); padding: 1px 8px; border-radius: 999px; background: #FFF2D8; border: 1px solid #E3C48A; color: #6B430E; font-weight: 800; display: inline-flex; align-items: center; line-height: 1.5; }
+  #mfsContent .cp-chord { color: #1F4B57; }
+  #mfsContent .cp-chip { color: #1F4B57; background: #E1EFF1; }
+  #mfsContent .cp-section { color: #6B430E; border-left-color: #875512; }
+  #mfsContent .cp-bar, #mfsContent .cp-barlyr { color: #526276; }
+  #mfsContent .cp-lyr { font-size: calc(15px * var(--mfs-scale, 1)); white-space: normal; }
+  #mfsContent .cp-chord { font-size: calc(13.5px * var(--mfs-scale, 1)); }
+  #mfsContent .cp-chip { font-size: calc(13.5px * var(--mfs-scale, 1)); }
+  #mfsContent .cp-bar { font-size: calc(13px * var(--mfs-scale, 1)); }
+  #mfsContent .mfs-nosheet-note { margin: 6px 0 2px; padding: 8px 10px; border: 1px dashed #C7D2DE; border-radius: 10px; background: #F5F7FA; color: #526276; font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -1610,7 +1699,7 @@
     </svg>
     <div class="hero-top">
       <div>
-        <h1>물댐 찬양 <small class="version-tag">v6.7</small> <small class="content-tag" id="contentTag">빈 앱 · 기기 보관</small></h1>
+        <h1>물댐 찬양 <small class="version-tag">v6.8</small> <small class="content-tag" id="contentTag">빈 앱 · 기기 보관</small></h1>
         <p class="hero-sub" id="summaryText">코드별로 분류된 찬양곡을 바로 찾아보세요</p>
       </div>
       <div class="hero-actions">
@@ -1939,7 +2028,7 @@
 <!-- Local image manager -->
 <div class="modal-backdrop" id="assetsModal"><div class="modal">
   <div class="modal-head"><h2>악보 이미지 관리</h2><button class="btn-ghost" type="button" data-close="assetsModal">닫기</button></div>
-  <p class="asset-help">v6.7에는 기본 악보가 없어요. 내 악보 사진은 곡 상세의 ‘수정’에서 바꿀 수 있어요.</p>
+  <p class="asset-help">v6.8에는 기본 악보가 없어요. 내 악보 사진은 곡 상세의 ‘수정’에서 바꿀 수 있어요.</p>
   <label class="btn-primary asset-file">원본 이미지 여러 장 연결<input id="assetFiles" type="file" accept="image/jpeg,.jpg,.jpeg" multiple></label>
   <label class="std-toggle" for="assetStdToggle"><input type="checkbox" id="assetStdToggle" checked> 자동 표준화 (흰 배경·선명하게)</label>
   <label class="std-toggle std-toggle-strong" for="assetStdStrong"><input type="checkbox" id="assetStdStrong"> 강하게 보정 (이미 밝은 사진도 선명하게)</label>
@@ -2161,44 +2250,61 @@
   </div>
 </div>
 
-<!-- Medley Fullscreen Viewer (이어 부르기) -->
+<!-- Medley Fullscreen Viewer (이어 부르기) — v6.8: 예배 모드(한꺼번에 보기)와 같은 화면·기능 구성 -->
 <div id="medleyFs" aria-hidden="true">
   <div id="mfsBar">
     <div class="fs-row">
       <button type="button" id="mfsClose" class="fs-btn fs-close" aria-label="전체화면 닫기">✕</button>
       <div class="fs-title-wrap">
         <span class="fs-title" id="mfsTitle">묶음 찬양</span>
+        <span class="mv-count" id="mfsCount">0곡</span>
         <span class="fs-keybadge" id="mfsKeyBadge">F</span>
+        <span class="fs-keysig-tag" id="mfsKeySigTag"></span>
       </div>
       <span class="fs-wake" id="mfsWake">화면 꺼짐 방지 ON</span>
     </div>
-    <div class="fs-keysig-row"><span class="fs-keysig-tag" id="mfsKeySigTag"></span></div>
     <div class="fs-row fs-tools">
-      <div class="fs-group mfs-keys" id="mfsKeyGrid" aria-label="묶음 목표 키 12키"></div>
+      <div class="fs-group" id="mfsViewMode" role="group" aria-label="묶음 보기 방식">
+        <button type="button" class="fs-btn mfs-view-mode-btn active" id="mfsModeScore" data-mfs-mode="score" aria-pressed="true">🎼 악보 우선</button>
+        <button type="button" class="fs-btn mfs-view-mode-btn" id="mfsModeLyrics" data-mfs-mode="lyrics" aria-pressed="false">📝 가사·코드</button>
+      </div>
+      <div class="fs-group" id="mfsLayoutGroup" role="group" aria-label="배치 방식">
+        <button type="button" id="mfsLayoutCols" class="fs-btn mv-layout-btn" aria-pressed="true">가로 나란히</button>
+        <button type="button" id="mfsLayoutRows" class="fs-btn mv-layout-btn" aria-pressed="false">세로 이어 보기</button>
+      </div>
+      <div class="fs-group" id="mfsColsGroup" role="group" aria-label="한 화면에 보기">
+        <button type="button" id="mfsCols2" class="fs-btn mv-cols-btn" data-mfs-cols="2" aria-pressed="false" aria-label="한 화면에 2곡">2곡</button>
+        <button type="button" id="mfsCols3" class="fs-btn mv-cols-btn active" data-mfs-cols="3" aria-pressed="true" aria-label="한 화면에 3곡 꽉 차게">3곡</button>
+        <button type="button" id="mfsCols4" class="fs-btn mv-cols-btn" data-mfs-cols="4" aria-pressed="false" aria-label="한 화면에 4곡">4곡</button>
+        <button type="button" id="mfsColsAll" class="fs-btn mv-cols-btn" data-mfs-cols="0" aria-pressed="false" aria-label="전체 맞춤 (세로에 맞춰 줄이기)">전체 맞춤</button>
+      </div>
+      <div class="fs-group" aria-label="확대 축소">
+        <button type="button" id="mfsMinus" class="fs-btn" aria-label="축소">−</button>
+        <button type="button" id="mfsFit" class="fs-btn fs-fit">맞춤</button>
+        <button type="button" id="mfsPlus" class="fs-btn" aria-label="확대">+</button>
+      </div>
+      <button type="button" id="mfsImmBtn" class="fs-btn mv-imm-btn" aria-label="상단 바를 숨기고 화면 가득 보기" title="상단 바를 숨기고 화면 가득 보기">⛶</button>
     </div>
     <div class="fs-row fs-tools">
-      <div class="fs-group" id="mfsKeyNav" aria-label="묶음 키 변경">
-        <button type="button" id="mfsKeyDown" class="fs-btn" aria-label="반음 내리기">−1</button>
+      <div class="fs-group" id="mfsKeyNav" aria-label="묶음 목표 키 변경">
+        <button type="button" id="mfsKeyDown" class="fs-btn" aria-label="묶음 목표 키 반음 내리기">−1</button>
         <span class="fs-keycur" id="mfsKeyCur">F</span>
-        <button type="button" id="mfsKeyUp" class="fs-btn" aria-label="반음 올리기">+1</button>
+        <button type="button" id="mfsKeyUp" class="fs-btn" aria-label="묶음 목표 키 반음 올리기">+1</button>
         <button type="button" id="mfsKeyLock" class="fs-btn fs-lockbtn" aria-pressed="false" aria-label="키 잠금">🔒 잠금</button>
       </div>
+      <button type="button" id="mfsKeyDrawerBtn" class="fs-btn mfs-key-drawer-btn" aria-expanded="false" aria-controls="mfsKeyDrawer">🎹 12키</button>
       <div class="fs-group" id="mfsFontGroup" aria-label="글자 크기">
         <button type="button" id="mfsFontDown" class="fs-btn" aria-label="글자 작게">A−</button>
         <button type="button" id="mfsFontUp" class="fs-btn" aria-label="글자 크게">A+</button>
       </div>
     </div>
-    <!-- v6.5: 묶음 전체화면 보기 방식 — 기본은 🎼 악보 우선(score), 원탭으로 📝 가사·코드(lyrics) -->
-    <div class="fs-row fs-tools mfs-view-row">
-      <div class="fs-group" id="mfsViewMode" role="group" aria-label="묶음 보기 방식">
-        <button type="button" class="fs-btn mfs-view-mode-btn active" id="mfsModeScore" data-mfs-mode="score" aria-pressed="true">🎼 악보 우선</button>
-        <button type="button" class="fs-btn mfs-view-mode-btn" id="mfsModeLyrics" data-mfs-mode="lyrics" aria-pressed="false">📝 가사·코드</button>
-      </div>
-    </div>
+  </div>
+  <div class="mfs-key-drawer" id="mfsKeyDrawer" hidden>
+    <div class="fs-group mfs-keys" id="mfsKeyGrid" role="group" aria-label="묶음 목표 키 12키"></div>
   </div>
   <div class="mfs-jump" id="mfsJump"></div>
   <div id="mfsBody">
-    <div id="mfsContent"></div>
+    <div id="mfsContent" class="cols"></div>
   </div>
 </div>
 
@@ -2332,7 +2438,7 @@
       <b>보내기 전에 확인해 주세요.</b> 아래 5가지 항목만 Google 설문으로 전송됩니다. 이름·연락처·기도제목·곡 데이터는 자동으로 붙지 않아요. 이 앱은 아무것도 자동으로 보내지 않으며, 버튼을 눌러 직접 보낼 때만 전달돼요. 설문은 Google 설문(Forms)으로 전송되며 Google 개인정보 처리 정책이 적용됩니다. 이름·연락처를 요구하지 않는 자발적 의견이에요(완전 익명이라고 약속하지 않아요).
       <ul class="fb-list" style="list-style:none;padding-left:0;">
         <li>① 문의 유형(고정 선택지) — 아래에서 고르기</li>
-        <li>② 앱 버전(자동 입력) — <span id="fbVersion">v6.7</span></li>
+        <li>② 앱 버전(자동 입력) — <span id="fbVersion">v6.8</span></li>
         <li>③ 화면 이름(고정 목록만 — 곡 제목·팀 이름 없음) — 아래에서 고르기</li>
         <li>④ 내용(내가 직접 쓴 글 · 최대 500자 · 설문 주소에 미리 채우지 않음)</li>
         <li>⑤ 확인 체크박스(필수) — “이름·연락처·기도제목 등 개인정보를 적지 않았습니다.”</li>
@@ -2542,7 +2648,7 @@
   // 백업 JSON 만들기·검사하기 (localStorage 값은 문자열 그대로 보존)
   const BACKUP_APP = 'praise-sheet-drawer';
   const BACKUP_VERSION = 3;
-  const APP_VERSION = '6.7'; // v5.6: 백업 JSON에 앱 버전 메타데이터 포함 (기존 파일 복원은 그대로 허용) · v5.7: 기도제목·메모(notes) 추가 · v5.8: 🎧 가이드 음원·콘티 연속 재생 플레이어 · v5.9: 전조 후 이전 화면 복귀 · 한꺼번에 보기 · 커스텀 곡 ChordPro·오버레이 편집 · 묶음 곡 추가 검색
+  const APP_VERSION = '6.8'; // v5.6: 백업 JSON에 앱 버전 메타데이터 포함 (기존 파일 복원은 그대로 허용) · v5.7: 기도제목·메모(notes) 추가 · v5.8: 🎧 가이드 음원·콘티 연속 재생 플레이어 · v5.9: 전조 후 이전 화면 복귀 · 한꺼번에 보기 · 커스텀 곡 ChordPro·오버레이 편집 · 묶음 곡 추가 검색
   // v5.7 콘텐츠 갱신(2026.12.29): 기능 변경 없이 악보 16곡(새 4곡 추가 + 믿음으로 서리라 악보 교체) — 앱 버전은 v5.7 그대로
   const CONTENT_VERSION = '2026.12.30';
   const SHEET_COUNT = 0;
@@ -3624,7 +3730,7 @@
     const major = parseInt(sv.split('.')[0], 10);
     if (!sv) errors.push('schemaVersion이 없어요.');
     else if (isNaN(major) || major < 6) errors.push('지원하지 않는 스키마 버전이에요: ' + sv.slice(0, 16));
-    else if (major > 6) errors.push('이 앱(v6.7)보다 새로운 버전의 패키지예요(' + sv.slice(0, 16) + ') · 앱을 업데이트한 뒤 가져와 주세요.');
+    else if (major > 6) errors.push('이 앱(v6.8)보다 새로운 버전의 패키지예요(' + sv.slice(0, 16) + ') · 앱을 업데이트한 뒤 가져와 주세요.');
     const clean = { schemaVersion: sv, kind: SHARE_KIND, title: typeof obj.title === 'string' ? obj.title.trim().slice(0, 60) : '', packageId: typeof obj.packageId === 'string' ? obj.packageId.slice(0, 64) : '', exportedAt: typeof obj.exportedAt === 'string' ? obj.exportedAt.slice(0, 40) : '', allow: {}, copyrightConfirm: {}, songs: [], conti: null, ignoredCount: 0 };
     if (obj.allow && typeof obj.allow === 'object' && !Array.isArray(obj.allow)) {
       ['titles', 'keys', 'tempo', 'topics', 'structure', 'flowNotes', 'links', 'overlayCoordinates', 'chordpro', 'lyrics', 'images'].forEach(k => { clean.allow[k] = obj.allow[k] === true; });
@@ -4595,7 +4701,7 @@
     fsState.song = song;
     fsState.zoom = 1;
     // v5.9: 이 전체화면을 닫았을 때 드러날 아래 화면 — 'detail'(곡 상세) | 'worship'(예배 시작 화면)
-    fsState.origin = opts.origin === 'worship' ? 'worship' : (opts.origin === 'multiview' ? 'multiview' : 'detail');
+    fsState.origin = opts.origin === 'worship' ? 'worship' : (opts.origin === 'multiview' ? 'multiview' : (opts.origin === 'medley' ? 'medley' : 'detail'));
     fsMode = 'single';
     psdAddLayer('fsViewer');
     saveLastView(song, (detailSong && detailSong.id === song.id) ? detailView : '', true);
@@ -4613,7 +4719,7 @@
     applyFsModeUI();
     // v5.9: 한꺼번에 보기는 오늘 콘티가 비어 있지 않을 때만 버튼을 보여 준다
     const mvToggleBtn = document.getElementById('fsMultiToggle');
-    if (mvToggleBtn) mvToggleBtn.style.display = getValidSetlist().length ? '' : 'none';
+    if (mvToggleBtn) mvToggleBtn.style.display = (getValidSetlist().length && mfsSolo === null) ? '' : 'none';
     const wrap = document.getElementById('fsWrap');
     resetFsSwipeVisual();
     wrap.style.width = '360px';
@@ -4635,6 +4741,8 @@
   function closeFullscreen() {
     // v6.7: 한꺼번에 보기에서 연 '곡 하나 단독 보기'면 전체화면을 닫지 않고 한꺼번에 보기로 한 단계만 돌아간다
     if (mvSolo !== null && fsState.open && fsMode === 'single') { exitMvSolo(); return; }
+    // v6.8: 묶음 찬양에서 연 '곡 하나 단독 보기'면 전체화면을 닫지 않고 묶음 전체화면으로 한 단계만 돌아간다
+    if (mfsSolo !== null && fsState.open && fsMode === 'single') { exitMfsSolo(); return; }
     const viewer = document.getElementById('fsViewer');
     const lastSong = fsState.song;
     const wasOpen = fsState.open;
@@ -5372,6 +5480,15 @@
   function keyLabel(k) { return String(k).replace('#', '♯').replace('b', '♭'); }
 
   function getSavedKey(song) {
+    // v6.8: 묶음 단독 전체화면에서 연 곡은 그 묶음 항목의 키(개별 키 또는 묶음 목표 키)를 현재 키로 쓴다
+    if (medleySoloId && song && song.id === medleySoloId) {
+      try {
+        const ms = loadMedleyStore();
+        const mm = currentMedley(ms);
+        const it = mm && (mm.items || []).find(x => x.songId === song.id);
+        if (mm && it) return effectiveMedleyItemKey(it, mm);
+      } catch (e) {}
+    }
     try {
       const raw = storage.getItem(KEY_STORE_PREFIX + song.id);
       if (raw && KEYS12.indexOf(raw) >= 0) return raw;
@@ -5379,6 +5496,15 @@
     return song.key;
   }
   function saveKey(songId, key) {
+    // v6.8: 묶음 단독 전체화면에서 바꾼 키는 그 곡의 '개별 키'(묶음 항목)로 저장한다 — 묶음 목표 키와 같아지면 개별 지정 해제
+    if (medleySoloId && songId === medleySoloId) {
+      try {
+        const store = loadMedleyStore();
+        const mm = currentMedley(store);
+        const it = mm && (mm.items || []).find(x => x.songId === songId);
+        if (mm && it) { it.key = (key === mm.key) ? null : key; return saveMedleyStore(store); }
+      } catch (e) {}
+    }
     return safeSetItem(KEY_STORE_PREFIX + songId, key);
   }
   function orderedKeys(origin) {
@@ -5536,7 +5662,7 @@
     return getSetlist().filter(id => map.has(id)).map(id => map.get(id));
   }
   function getFsNavInfo() {
-    if (mvSolo !== null) return null;   // v6.7: 한꺼번에 보기에서 연 단독 보기는 그 곡 하나만 — ◀▶·스와이프 곡 이동 없음
+    if (mvSolo !== null || mfsSolo !== null) return null;   // v6.7/v6.8: 한꺼번에 보기·묶음에서 연 단독 보기는 그 곡 하나만 — ◀▶·스와이프 곡 이동 없음
     const list = getValidSetlist();
     const s = fsState.song;
     const idx = s ? list.findIndex(x => x.id === s.id) : -1;
@@ -6260,7 +6386,7 @@
     psdScheduleSync();
   }
   function psdCloseLayerUI(id) {
-    if (id === 'fsSolo') { if (mvSolo !== null) exitMvSolo(); return; }
+    if (id === 'fsSolo') { if (mvSolo !== null) exitMvSolo(); else if (mfsSolo !== null) exitMfsSolo(); return; }
     if (id === 'fsViewer') { if (fsState.open) closeFullscreen(); return; }
     if (id === 'medleyFs') { if (medleyFsOpen) hideMedleyFs(); return; }
     const el = document.getElementById(id);
@@ -7237,7 +7363,7 @@
         <label class="bk-radio" for="bkModeOverwrite"><input type="radio" name="bkRestoreMode" id="bkModeOverwrite" value="overwrite"> <span><b>덮어쓰기</b> (내 기기 전체 복원) — 같은 항목을 백업 내용으로 바꿔요.</span></label>
         <p class="bk-mode-warn" id="bkOverwriteWarn" hidden>⚠️ 덮어쓰기는 내 기기에 있는 같은 곡의 가사·악보·키 설정을 백업 내용으로 바꿔요. 필요할 때만 골라 주세요.</p>
       </div>
-      <label class="bk-file-label" for="bkFile">복원할 .json 백업 파일을 골라 주세요 (v5.6~v6.7 백업·공유용 백업 그대로 복원돼요 · 악보 이미지는 IndexedDB로 저장)</label>
+      <label class="bk-file-label" for="bkFile">복원할 .json 백업 파일을 골라 주세요 (v5.6~v6.8 백업·공유용 백업 그대로 복원돼요 · 악보 이미지는 IndexedDB로 저장)</label>
       <input type="file" id="bkFile" class="bk-file" accept=".json,application/json">
       <div id="bkError"></div>
       <div id="bkPreview"></div>
@@ -7673,6 +7799,7 @@
     // v5.9: 한꺼번에 보기 — 곡별 ±1·일괄 전조 버튼 잠금
     ['mvAllDown', 'mvAllUp'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = locked; });
     document.querySelectorAll('#mvInner .mv-key-btn').forEach(b => { b.disabled = locked; });
+    document.querySelectorAll('#mfsContent .mv-key-btn').forEach(b => { b.disabled = locked; });
     const mvLock = document.getElementById('mvKeyLock');
     if (mvLock) {
       mvLock.classList.toggle('locked', locked);
@@ -8471,13 +8598,23 @@
     }
   }
 
-  // ── 묶음 전체화면(이어 부르기) ───────────────────────────────
-  // v6.5: 묶음 전체화면 보기 모드 — 기본 '악보 우선'(score). '가사·코드'(lyrics)는 원탭 전환.
-  //  · 전역 모드(medleyFsMode)는 상단 툴바의 🎼 악보 우선 / 📝 가사·코드 버튼으로 바꾸고,
-  //  · 곡별 선택(medleyFsSongView[id])은 그 곡 카드의 📝 가사 보기 ↔ 🎼 악보 보기 버튼으로만 바꾼다.
-  //  · 악보 이미지가 없는 곡은 언제나 가사·코드로 보여 준다(빈 화면 방지).
+  // ── 묶음 전체화면(이어 부르기) — v6.8: 예배 모드 '한꺼번에 보기'와 같은 화면·기능 구성 ──────
+  //  · 상단 바: #mvBar 와 같은 얇은 흐름 — [✕ | 제목 · N곡 · 묶음 키 배지 · 조표 태그 | 화면 꺼짐 방지]
+  //    [🎼 악보 우선 | 📝 가사·코드] [가로 나란히 | 세로 이어 보기] [2곡 | 3곡 | 4곡 | 전체 맞춤] [− 맞춤 +] [⛶]
+  //    [묶음 키 −1 F +1 🔒 잠금] [🎹 12키 ▾] [A− A+]
+  //  · 본문은 #mvBody 와 같은 카드(.mv-song) 격자 — 태블릿 가로 나란히 3곡 꽉 차게 · 자유 가로 스크롤 · 초슬림 카드 머리.
+  //  · 카드를 한 번 톡 치면 그 곡만 단독 전체화면(#fsViewer)으로 열고(키 변경 = 그 곡의 '개별 키'),
+  //    ✕·Esc·뒤로가기로 보던 가로 스크롤 위치 그대로 돌아온다. ⛶ / 숨김 상태 첫 탭은 상단 바만 접고 편다.
   let medleyFsMode = 'score';
   const medleyFsSongView = {};
+  let mfsLayout = (window.innerWidth >= 768) ? 'cols' : 'rows';   // 'cols' 가로 나란히 | 'rows' 세로 이어 보기 (태블릿 기본 cols · 휴대폰 기본 rows)
+  let mfsCols = 3;         // 한 화면에 꽉 채울 곡 수 (2·3·4, 0 = 전체 맞춤) — 태블릿 가로 나란히 기본 3곡
+  let mfsZoom = 1;
+  let mfsSolo = null;      // 카드 탭으로 연 '곡 하나 단독 전체화면' 곡 id (아니면 null)
+  let mfsSoloScroll = 0;   // 단독 보기에서 돌아올 때 되돌릴 가로 스크롤 위치(px)
+  let mfsSoloScrollTop = 0;
+  let medleySoloId = null; // 단독 보기 동안 그 곡의 키 읽기/쓰기를 묶음 항목(개별 키)에 연결한다
+
   function medleyFsViewFor(s) {
     if (!s || !s.sheetUrl) return 'lyrics';
     const v = medleyFsSongView[s.id];
@@ -8489,6 +8626,8 @@
     const b = document.getElementById('mfsModeLyrics');
     if (a) { a.classList.toggle('active', medleyFsMode === 'score'); a.setAttribute('aria-pressed', String(medleyFsMode === 'score')); }
     if (b) { b.classList.toggle('active', medleyFsMode === 'lyrics'); b.setAttribute('aria-pressed', String(medleyFsMode === 'lyrics')); }
+    const el = document.getElementById('medleyFs');
+    if (el) el.classList.toggle('mfs-mode-lyrics', medleyFsMode === 'lyrics');
   }
   function setMedleyFsMode(mode) {
     if (mode !== 'score' && mode !== 'lyrics') return;
@@ -8497,131 +8636,28 @@
     updateMedleyFsModeUI();
     if (medleyFsOpen) renderMedleyFs();
   }
-  // 곡 하나만 악보 ↔ 가사로 바꾼다 (다른 곡·전역 모드는 그대로).
-  function applyMedleyFsSectionView(id) {
-    const store = loadMedleyStore();
-    const m = currentMedley(store);
-    const s = medleySongMap().get(id);
-    const content = document.getElementById('mfsContent');
-    if (!s || !s.sheetUrl || !content) return;
-    let sec = null;
-    content.querySelectorAll('.mfs-song').forEach(x => { if (x.getAttribute('data-song') === id) sec = x; });
-    if (!sec) return;
-    const view = medleyFsViewFor(s);
-    sec.setAttribute('data-view', view);
-    const btn = sec.querySelector('[data-mfs-view]');
-    if (btn) {
-      btn.textContent = view === 'score' ? '📝 가사 보기' : '🎼 악보 보기';
-      btn.setAttribute('aria-pressed', view === 'lyrics' ? 'true' : 'false');
-      btn.setAttribute('aria-label', s.title + (view === 'score' ? ' 가사 보기로 전환' : ' 악보 보기로 전환'));
-    }
-    if (view === 'score') {
-      const img = sec.querySelector('.mfs-sheet-img');
-      if (img && !img.getAttribute('src')) img.src = img.getAttribute('data-src');
-      const it = m && (m.items || []).find(x => x.songId === id);
-      if (it) paintMedleySheetOverlay(s, effectiveMedleyItemKey(it, m));
-    }
-  }
-  function renderMedleyFsBar(m) {
-    const t = document.getElementById('mfsTitle');
-    if (t) t.textContent = m.title;
-    const b = document.getElementById('mfsKeyBadge');
-    if (b) b.innerHTML = `<span class="fs-ks">${buildKeySigSvg(m.key, { height: 18 })}</span><span class="fs-ks-key">${escapeHtml(keyLabel(m.key))}(${escapeHtml(keySigForKey(m.key).label)})</span>`;
-    const mtag = document.getElementById('mfsKeySigTag');
-    if (mtag) mtag.textContent = `묶음 목표 키 ${keyLabel(m.key)}(${sigCompactText(keySigForKey(m.key))}) · 곡별 음표는 원키 그대로`;
-    const c = document.getElementById('mfsKeyCur');
-    if (c) c.textContent = keyLabel(m.key);
-    const grid = document.getElementById('mfsKeyGrid');
-    if (grid) {
-      grid.innerHTML = KEYS12.map(k =>
-        `<button type="button" class="fs-btn mfs-key-btn${k === m.key ? ' active' : ''}" data-mfs-key="${escapeHtml(k)}" aria-pressed="${k === m.key ? 'true' : 'false'}">${escapeHtml(keyLabel(k))}</button>`
-      ).join('');
-    }
-    updateKeyLockUI();
-    updateMedleyFsModeUI();
-  }
 
-  function renderMedleyFs() {
+  // 묶음에 담긴 곡(등록 정보가 있는 곡만)을 순서대로 — 카드·키 계산의 기준
+  function mfsResolved() {
     const store = loadMedleyStore();
     const m = currentMedley(store);
-    if (!m) return;
-    renderMedleyFsBar(m);
     const map = medleySongMap();
-    let html = '';
-    let n = 0;
-    (m.items || []).forEach(it => {
+    const items = [];
+    if (m) (m.items || []).forEach(it => {
       const s = map.get(it.songId);
       if (!s) return;
-      n++;
-      const blocks = parseSongBlocks(s);
-      const sel = medleySelectedParts(it, blocks);
-      const eff = effectiveMedleyItemKey(it, m);
-      const semis = keyShift(s.key, eff);
-      const override = !!(it.key && KEYS12.indexOf(it.key) >= 0);
-      const effSig = keySigForKey(eff, { mode: songMode(s) });
-      const keyTxt = (semis === 0 ? `${keyLabel(eff)}키 (원키)` : `${keyLabel(eff)}키 · 원키 ${keyLabel(s.key)} (${signedSemis(semis)})`) + ` · ${effSig.type === 'none' ? '조표 없음' : '조표 ' + effSig.label}`;
-      let partTxt = '';
-      if (blocks.length) {
-        partTxt = sel.length ? (sel.length === blocks.length ? '전체' : sel.map(i => medleyChipLabel(blocks, blocks[i])).join(' · ')) : '구간 없음';
-      }
-      const view = medleyFsViewFor(s);
-      html += `<section class="mfs-song" data-song="${escapeHtml(s.id)}" data-view="${view}"${s.sheetUrl ? '' : ' data-nosheet="1"'}>
-        <div class="mfs-song-head">
-          <span class="mfs-song-num">${n}</span>
-          <div class="mfs-song-titles">
-            <span class="mfs-song-title">${escapeHtml(s.title)}</span>
-            <span class="mfs-song-meta"><span class="mfs-key${semis !== 0 ? ' transposed' : ''}">${escapeHtml(keyTxt)}</span>${override ? '<span class="mfs-indiv">개별 키</span>' : ''}${partTxt ? `<span class="mfs-parts">구간: ${escapeHtml(partTxt)}</span>` : ''}</span>
-          </div>
-          ${s.sheetUrl ? `<button type="button" class="mfs-view-btn" data-mfs-view="${escapeHtml(s.id)}" aria-pressed="${view === 'lyrics' ? 'true' : 'false'}" aria-label="${escapeHtml(s.title)} ${view === 'score' ? '가사 보기로 전환' : '악보 보기로 전환'}">${view === 'score' ? '📝 가사 보기' : '🎼 악보 보기'}</button>` : ''}
-        </div>`;
-      if (s.sheetUrl) {
-        const cfg = getOverlayCfg(s);
-        const dims = cfg ? [cfg.w, cfg.h] : (SHEET_DIMS[s.sheetUrl] || [1556, 2998]);
-        const noteTxt = semis !== 0 && !cfg ? '이 이미지에는 전조 좌표가 없습니다. 원본 키의 악보 그대로 표시됩니다.' : semis !== 0
-          ? `원본 악보는 원키 ${escapeHtml(keyLabel(s.key))} 기준이에요. 지금 ${escapeHtml(keyLabel(eff))}키로 전조돼 코드 글씨가 함께 바뀌었어요 (${escapeHtml(keySigTagText(s, eff))}).`
-          : `원본 악보는 원키 ${escapeHtml(keyLabel(s.key))} 기준이에요.`;
-        html += `<div class="mfs-sheet-wrap" id="mfsSheet_${escapeHtml(s.id)}">
-            <div class="mfs-sheet-frame">
-              <img class="mfs-sheet-img" data-src="${escapeHtml(s.sheetUrl)}" alt="${escapeHtml(s.title)} 원본 악보" decoding="async">
-              <svg class="chord-overlay mfs-overlay" id="mfsOverlay_${escapeHtml(s.id)}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dims[0]} ${dims[1]}" preserveAspectRatio="none" aria-hidden="true"></svg>
-            </div>
-            <div class="mfs-sheet-note">${noteTxt}</div>
-          </div>`;
-      }
-      html += `<div class="mfs-lyrics-wrap" id="mfsLyrics_${escapeHtml(s.id)}">`;
-      if (!s.sheetUrl) html += `<p class="mfs-nosheet-note">🎼 악보 이미지가 없는 곡이라 가사·코드로 보여 드려요.</p>`;
-      if (!blocks.length) html += `<p class="mfs-lyr-line">표시할 가사·코드가 없어요.${s.sheetUrl ? '' : ' 악보 이미지도 없습니다.'}</p>`;
-      else if (!sel.length) html += `<p class="mfs-lyr-line">선택된 구간이 없어요 · 묶음 편집에서 구간을 하나 이상 골라 주세요.</p>`;
-      sel.forEach(bi => { html += buildMedleyBlockHtml(s, blocks[bi], eff); });
-      html += `</div>`;
-      html += `</section>`;
+      items.push({ song: s, item: it, key: effectiveMedleyItemKey(it, m), override: !!(it.key && KEYS12.indexOf(it.key) >= 0) });
     });
-    const content = document.getElementById('mfsContent');
-    if (!content) return;
-    const scroll=document.getElementById('mfsBody').scrollTop;
-    content.innerHTML = html || '<p class="mfs-lyr-line">담긴 곡이 없어요.</p>';
-    content.style.setProperty('--mfs-scale', String(medleyFsScale));
-    const sections=[...content.querySelectorAll('.mfs-song')];
-    const jump=document.getElementById('mfsJump');jump.replaceChildren();
-    sections.forEach((section,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+section.querySelector('.mfs-song-title').textContent;b.onclick=()=>{section.scrollIntoView({block:'start'});jump.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));};jump.append(b);});
-    document.getElementById('mfsBody').scrollTop=scroll;
-    // v6.5: 악보 우선(score)으로 보이는 곡은 그림을 바로 불러오고, 코드 오버레이를 현재 묶음 키로 다시 칠한다.
-    //  (키를 바꿔 다시 그려도 곡별 보기 선택은 medleyFsSongView 에 남아 있어 그대로 유지된다)
-    (m.items || []).forEach(it => {
-      const s = map.get(it.songId);
-      if (!s || !s.sheetUrl) return;
-      if (medleyFsViewFor(s) !== 'score') return;
-      const wrap = document.getElementById('mfsSheet_' + s.id);
-      if (!wrap) return;
-      const img = wrap.querySelector('img');
-      if (img && !img.getAttribute('src')) img.src = img.getAttribute('data-src');
-      paintMedleySheetOverlay(s, effectiveMedleyItemKey(it, m));
-    });
+    return { m, items };
   }
-
+  function mfsOverlaySvgFor(songId) {
+    const svgs = document.querySelectorAll('#mfsContent .mv-overlay');
+    for (const el of svgs) { if (el.getAttribute('data-mv-overlay') === songId) return el; }
+    return null;
+  }
   // 묶음 전체화면의 펼친 원본 악보 위에, 그 곡의 현재 묶음 키로 바뀐 코드를 SVG로 얹는다.
   function paintMedleySheetOverlay(song, effKey) {
-    const svg = document.getElementById('mfsOverlay_' + song.id);
+    const svg = mfsOverlaySvgFor(song.id);
     if (!svg) return;
     const cfg = getOverlayCfg(song);
     if (cfg && effKey !== song.key) {
@@ -8633,6 +8669,435 @@
       svg.innerHTML = '';
     }
   }
+  function mfsNoteHtml(song, key, cfg) {
+    const semis = keyShift(song.key, key);
+    if (semis !== 0 && !cfg) return '이 이미지에는 전조 좌표가 없습니다. 원본 키의 악보 그대로 표시됩니다.';
+    if (semis !== 0) return `원본 악보는 원키 ${keyLabel(song.key)} 기준이에요. 지금 ${keyLabel(key)}키로 전조돼 코드 글씨가 함께 바뀌었어요 (${keySigTagText(song, key)}).`;
+    return `원본 악보는 원키 ${keyLabel(song.key)} 기준이에요.`;
+  }
+  function mfsKeyBadgeHtml(song, key, override) {
+    const sig = keySigForKey(key, { mode: songMode(song) });
+    return `<span class="mv-ks">${buildKeySigSvg(key, { mode: songMode(song), height: 20 })}</span>${escapeHtml(keyLabel(key))}(${escapeHtml(sig.label)})`
+      + (key !== song.key ? `<span class="mv-orig">원키 ${escapeHtml(keyLabel(song.key))}</span>` : '')
+      + (override ? '<span class="mfs-indiv">개별</span>' : '');
+  }
+  function mfsCardTip(song, key, item, override) {
+    const blocks = parseSongBlocks(song);
+    const sel = medleySelectedParts(item, blocks);
+    let partTxt = '';
+    if (blocks.length) partTxt = sel.length ? (sel.length === blocks.length ? '전체' : sel.map(i => medleyChipLabel(blocks, blocks[i])).join(' · ')) : '구간 없음';
+    return keySigTagText(song, key) + (partTxt ? ` · 구간: ${partTxt}` : '') + (override ? ' · 개별 키' : '');
+  }
+  function mfsLyricsInnerHtml(song, item, key) {
+    const blocks = parseSongBlocks(song);
+    const sel = medleySelectedParts(item, blocks);
+    let h = '';
+    if (!song.sheetUrl) h += `<p class="mfs-nosheet-note">🎼 악보 이미지가 없는 곡이라 가사·코드로 보여 드려요.</p>`;
+    if (!blocks.length) h += `<p class="mfs-lyr-line">표시할 가사·코드가 없어요.${song.sheetUrl ? '' : ' 악보 이미지도 없습니다.'}</p>`;
+    else if (!sel.length) h += `<p class="mfs-lyr-line">선택된 구간이 없어요 · 묶음 편집에서 구간을 하나 이상 골라 주세요.</p>`;
+    else sel.forEach(bi => { h += buildMedleyBlockHtml(song, blocks[bi], key); });
+    return h;
+  }
+  function buildMfsCardHtml(e, idx) {
+    const song = e.song, key = e.key, override = e.override;
+    const cfg = getOverlayCfg(song);
+    const transposed = key !== song.key;
+    const view = medleyFsViewFor(song);
+    const tip = mfsCardTip(song, key, e.item, override);
+    let bodyHtml = '';
+    if (song.sheetUrl) {
+      const dims = cfg ? [cfg.w, cfg.h] : null;
+      bodyHtml += `<div class="mfs-sheet-wrap"><div class="mv-sheet-frame"${dims ? ` style="aspect-ratio:${dims[0]} / ${dims[1]};"` : ''}>`
+        + `<img class="mv-sheet-img mfs-sheet-img" data-src="${escapeHtml(song.sheetUrl)}"${view === 'score' ? ` src="${escapeHtml(song.sheetUrl)}"` : ''} alt="${escapeHtml(song.title)} 악보" draggable="false">`
+        + `<svg class="chord-overlay mv-overlay mfs-overlay" data-mv-overlay="${escapeHtml(song.id)}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dims ? dims[0] : 1556} ${dims ? dims[1] : 2998}" preserveAspectRatio="none" aria-hidden="true"></svg>`
+        + `</div><div class="mv-sheet-note">${escapeHtml(mfsNoteHtml(song, key, cfg))}</div></div>`;
+    }
+    bodyHtml += `<div class="mfs-lyrics-wrap" id="mfsLyrics_${escapeHtml(song.id)}">${mfsLyricsInnerHtml(song, e.item, key)}</div>`;
+    return `<section class="mv-song" data-mv-song="${escapeHtml(song.id)}" data-mfs-song="${escapeHtml(song.id)}" data-mv-idx="${idx + 1}" data-view="${view}"${song.sheetUrl ? '' : ' data-nosheet="1"'}>`
+      + `<div class="mv-head">`
+      + `<span class="mv-num">${idx + 1}</span>`
+      + `<div class="mv-titles"><span class="mv-title" title="${escapeHtml(tip)}">${escapeHtml(song.title)}</span>`
+      + `<span class="mv-keybadge${transposed ? ' transposed' : ''}${override ? ' override' : ''}" title="${escapeHtml(tip)}">${mfsKeyBadgeHtml(song, key, override)}</span>`
+      + `<span class="mv-keysig-tag">${escapeHtml(tip)}</span></div>`
+      + `<div class="mv-keys" role="group" aria-label="${escapeHtml(song.title)} 키 변경">`
+      + (song.sheetUrl ? `<button type="button" class="mfs-view-btn" data-mfs-view="${escapeHtml(song.id)}" aria-pressed="${view === 'lyrics' ? 'true' : 'false'}" aria-label="${escapeHtml(song.title)} ${view === 'score' ? '가사 보기로 전환' : '악보 보기로 전환'}" title="${view === 'score' ? '📝 가사 보기' : '🎼 악보 보기'}">${view === 'score' ? '📝' : '🎼'}</button>` : '')
+      + `<button type="button" class="mv-key-btn mfs-key-btn" data-mfs-key-step="${escapeHtml(song.id)}" data-dir="-1" aria-label="${escapeHtml(song.title)} 반음 내리기"${keyLocked ? ' disabled' : ''}>−1</button>`
+      + `<button type="button" class="mv-key-btn mfs-key-btn" data-mfs-key-step="${escapeHtml(song.id)}" data-dir="1" aria-label="${escapeHtml(song.title)} 반음 올리기"${keyLocked ? ' disabled' : ''}>+1</button>`
+      + `</div></div>`
+      + `<div class="mv-content">${bodyHtml}</div>`
+      + `</section>`;
+  }
+  function renderMedleyFsBar(m) {
+    const t = document.getElementById('mfsTitle');
+    if (t) t.textContent = m.title;
+    const b = document.getElementById('mfsKeyBadge');
+    if (b) b.innerHTML = `<span class="fs-ks">${buildKeySigSvg(m.key, { height: 18 })}</span><span class="fs-ks-key">${escapeHtml(keyLabel(m.key))}(${escapeHtml(keySigForKey(m.key).label)})</span>`;
+    const mtag = document.getElementById('mfsKeySigTag');
+    if (mtag) { mtag.textContent = `묶음 목표 키 ${keyLabel(m.key)}(${sigCompactText(keySigForKey(m.key))}) · 곡별 음표는 원키 그대로`; mtag.title = mtag.textContent; }
+    const c = document.getElementById('mfsKeyCur');
+    if (c) c.textContent = keyLabel(m.key);
+    const grid = document.getElementById('mfsKeyGrid');
+    if (grid) {
+      grid.innerHTML = KEYS12.map(k =>
+        `<button type="button" class="fs-btn mfs-key-btn${k === m.key ? ' active' : ''}" data-mfs-key="${escapeHtml(k)}" aria-pressed="${k === m.key ? 'true' : 'false'}"${keyLocked ? ' disabled' : ''}>${escapeHtml(keyLabel(k))}</button>`
+      ).join('');
+    }
+    updateKeyLockUI();
+    updateMedleyFsModeUI();
+  }
+  function syncMfsColsUi() {
+    const ids = { 2: 'mfsCols2', 3: 'mfsCols3', 4: 'mfsCols4', 0: 'mfsColsAll' };
+    Object.keys(ids).forEach(k => {
+      const b = document.getElementById(ids[k]);
+      if (!b) return;
+      const on = String(mfsCols) === k;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const cb = document.getElementById('mfsLayoutCols'), rb = document.getElementById('mfsLayoutRows');
+    if (cb) { cb.classList.toggle('active', mfsLayout === 'cols'); cb.setAttribute('aria-pressed', mfsLayout === 'cols' ? 'true' : 'false'); }
+    if (rb) { rb.classList.toggle('active', mfsLayout === 'rows'); rb.setAttribute('aria-pressed', mfsLayout === 'rows' ? 'true' : 'false'); }
+  }
+  function renderMedleyFs() {
+    const store = loadMedleyStore();
+    const m = currentMedley(store);
+    if (!m) return;
+    renderMedleyFsBar(m);
+    const res = mfsResolved();
+    const content = document.getElementById('mfsContent');
+    if (!content) return;
+    const body = document.getElementById('mfsBody');
+    const prevSL = body ? Math.round(body.scrollLeft) : 0;
+    const prevST = body ? Math.round(body.scrollTop) : 0;
+    content.className = mfsLayout;
+    content.innerHTML = res.items.length
+      ? res.items.map((e, i) => buildMfsCardHtml(e, i)).join('')
+      : '<p class="mv-empty">담긴 곡이 없어요.</p>';
+    content.style.setProperty('--mfs-scale', String(medleyFsScale));
+    const cnt = document.getElementById('mfsCount');
+    if (cnt) cnt.textContent = res.items.length + '곡';
+    const medleyEl = document.getElementById('medleyFs');
+    if (medleyEl) { medleyEl.classList.toggle('mfs-cols', mfsLayout === 'cols'); medleyEl.classList.toggle('mfs-rows', mfsLayout === 'rows'); }
+    const jump = document.getElementById('mfsJump');
+    if (jump) {
+      jump.replaceChildren();
+      content.querySelectorAll('.mv-song').forEach((sec, i) => {
+        const b = document.createElement('button'); b.type = 'button';
+        const ttl = sec.querySelector('.mv-title');
+        b.textContent = (i + 1) + '. ' + (ttl ? ttl.textContent : '');
+        b.onclick = () => { try { sec.scrollIntoView({ block: 'start', inline: 'nearest' }); } catch (e) {} jump.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b)); };
+        jump.append(b);
+      });
+    }
+    syncMfsColsUi();
+    applyMfsWidths();
+    bindMfsSheetDims();
+    res.items.forEach(e => { if (medleyFsViewFor(e.song) === 'score') paintMedleySheetOverlay(e.song, e.key); });
+    if (body) { body.scrollLeft = prevSL; body.scrollTop = prevST; }
+    updateKeyLockUI();
+    requestAnimationFrame(() => { try { if (medleyFsOpen) { applyMfsWidths(); if (body) { body.scrollLeft = prevSL; body.scrollTop = prevST; } } } catch (e) {} });
+  }
+  function bindMfsSheetDims() {
+    const inner = document.getElementById('mfsContent');
+    if (!inner) return;
+    let pending = 0;
+    const refit = () => { if (pending) return; pending = requestAnimationFrame(() => { pending = 0; try { if (medleyFsOpen) applyMfsWidths(); } catch (e) {} }); };
+    inner.querySelectorAll('.mv-sheet-img').forEach((img) => {
+      if (img.complete && img.naturalWidth) { if (mvApplyNaturalAspect(img)) refit(); }
+      else img.addEventListener('load', () => { if (mvApplyNaturalAspect(img)) refit(); }, { once: true });
+    });
+  }
+  function mfsAvailWidth() {
+    const body = document.getElementById('mfsBody');
+    if (!body) return 380;
+    const cs = getComputedStyle(body);
+    return Math.max(200, body.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
+  }
+  function mfsGapPx() {
+    const inner = document.getElementById('mfsContent');
+    if (!inner) return 6;
+    const g = parseFloat(getComputedStyle(inner).columnGap);
+    return isFinite(g) ? g : 6;
+  }
+  function mfsFitHeightWidth() {
+    const body = document.getElementById('mfsBody');
+    const inner = document.getElementById('mfsContent');
+    if (!body || !inner) return 0;
+    const cards = Array.from(inner.querySelectorAll('.mv-song'));
+    if (!cards.length) return 0;
+    const bs = getComputedStyle(body);
+    const padT = parseFloat(bs.paddingTop) || 0, padB = parseFloat(bs.paddingBottom) || 0;
+    const availH = body.clientHeight - padT - padB;
+    if (!(availH > 100)) return 0;
+    let best = Infinity;
+    cards.forEach(card => {
+      const frame = card.querySelector('.mv-sheet-frame');
+      if (!frame) return;
+      const content = frame.parentElement;
+      const cs = content ? getComputedStyle(content) : null;
+      const padX = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 0;
+      const padY = cs ? (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) : 0;
+      const head = card.querySelector('.mv-head');
+      const note = card.querySelector('.mv-sheet-note');
+      const noteH = note ? note.offsetHeight + (parseFloat(getComputedStyle(note).marginTop) || 0) : 0;
+      const fixed = (head ? head.offsetHeight : 0) + noteH + padY;
+      const parts = String(frame.style.aspectRatio || '').split('/').map(v => parseFloat(v));
+      const ar = (parts.length === 2 && parts[0] > 0 && parts[1] > 0) ? parts[0] / parts[1]
+        : ((frame.offsetWidth > 0 && frame.offsetHeight > 0) ? frame.offsetWidth / frame.offsetHeight : 1556 / 2998);
+      const frameH = availH - fixed - 2;
+      if (frameH < 40) { best = 0; return; }
+      const wMax = frameH * ar + padX;
+      if (wMax < best) best = wMax;
+    });
+    return isFinite(best) ? best : 0;
+  }
+  function mfsBodyAvailH(body) {
+    if (!body) return 0;
+    const bs = getComputedStyle(body);
+    return Math.max(120, Math.floor(body.clientHeight - (parseFloat(bs.paddingTop) || 0) - (parseFloat(bs.paddingBottom) || 0)));
+  }
+  function mfsBaseWidth(n) {
+    const avail = mfsAvailWidth();
+    if (mfsLayout === 'rows') return Math.min(avail, 760);
+    if (window.innerWidth >= 768 && mfsCols >= 2) {
+      if (n <= 1) return Math.min(avail, 760);
+      const gap = mfsGapPx();
+      const k = Math.min(n, mfsCols);
+      return Math.max(120, (avail - gap * (k - 1)) / k);
+    }
+    let w;
+    if (n <= 1) w = Math.min(avail, 760);
+    else if (n === 2) w = Math.max(300, (avail - 10) / 2);
+    else w = Math.max(300, (avail - 20) / 3);
+    const fit = mfsFitHeightWidth();
+    if (fit > 0) w = Math.min(w, Math.max(150, fit * 0.985));
+    return w;
+  }
+  function applyMfsWidths() {
+    const inner = document.getElementById('mfsContent');
+    if (!inner) return;
+    const body = document.getElementById('mfsBody');
+    const n = inner.querySelectorAll('.mv-song').length || 1;
+    const compact = mfsLayout === 'cols' && window.innerWidth >= 768;
+    const fixed = compact && mfsCols >= 2;
+    if (body) { body.classList.toggle('mv-compact', compact); body.classList.toggle('mv-fixed', fixed); }
+    inner.classList.toggle('mv-compact', compact);
+    if (body) inner.style.setProperty('--mv-h', mfsBodyAvailH(body) + 'px');
+    let w = Math.max(1, Math.round(mfsBaseWidth(n) * mfsZoom * 100) / 100);
+    inner.style.setProperty('--mv-w', w + 'px');
+    for (let i = 0; i < 5; i++) {
+      const w2 = Math.max(1, Math.round(mfsBaseWidth(n) * mfsZoom * 100) / 100);
+      if (w2 === w) break;
+      w = w2;
+      inner.style.setProperty('--mv-w', w + 'px');
+    }
+    if (body && fixed) {
+      const availH = mfsBodyAvailH(body);
+      const cur = parseFloat(inner.style.getPropertyValue('--mv-h')) || 0;
+      if (Math.abs(availH - cur) > 1) inner.style.setProperty('--mv-h', availH + 'px');
+    }
+  }
+  function setMfsLayout(layout) {
+    const lv = layout === 'rows' ? 'rows' : 'cols';
+    if (mfsLayout === lv) return;
+    mfsLayout = lv; mfsZoom = 1;
+    renderMedleyFs();
+    const b = document.getElementById('mfsBody');
+    if (b) { b.scrollTop = 0; b.scrollLeft = 0; }
+  }
+  function setMfsCols(v) {
+    const nv = (v === 2 || v === 3 || v === 4) ? v : 0;
+    if (mfsCols === nv && mfsLayout === 'cols') return;
+    mfsCols = nv; mfsLayout = 'cols'; mfsZoom = 1;
+    renderMedleyFs();
+    const b = document.getElementById('mfsBody');
+    if (b) { b.scrollTop = 0; b.scrollLeft = 0; }
+  }
+  function setMfsZoom(z) {
+    mfsZoom = Math.min(3, Math.max(1, Math.round(z * 100) / 100));
+    applyMfsWidths();
+  }
+  function stepMfsZoom(dir) {
+    const steps = [1, 1.25, 1.5, 2, 2.5, 3];
+    let next = 1;
+    if (dir > 0) next = steps.find(s => s > mfsZoom + 0.01) || 3;
+    else { const below = steps.filter(s => s < mfsZoom - 0.01); next = below.length ? below[below.length - 1] : 1; }
+    setMfsZoom(next);
+  }
+  function setMfsKeyDrawer(open) {
+    const d = document.getElementById('mfsKeyDrawer');
+    const btn = document.getElementById('mfsKeyDrawerBtn');
+    if (!d) return;
+    d.hidden = !open;
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    try { applyMfsWidths(); } catch (e) {}
+  }
+  // 그 곡 하나만 갱신(전역 키 변경·개별 키 변경) — 악보 이미지는 다시 불러오지 않는다
+  function updateMedleyCard(songId) {
+    const content = document.getElementById('mfsContent');
+    if (!content) return;
+    const res = mfsResolved().items.find(e => e.song.id === songId);
+    let sec = null;
+    content.querySelectorAll('.mv-song').forEach(el => { if (el.getAttribute('data-mfs-song') === songId) sec = el; });
+    if (!res || !sec) { renderMedleyFs(); return; }
+    const song = res.song, key = res.key, cfg = getOverlayCfg(song);
+    const transposed = key !== song.key;
+    const tip = mfsCardTip(song, key, res.item, res.override);
+    const badge = sec.querySelector('.mv-keybadge');
+    if (badge) {
+      badge.classList.toggle('transposed', transposed);
+      badge.classList.toggle('override', res.override);
+      badge.innerHTML = mfsKeyBadgeHtml(song, key, res.override);
+      badge.setAttribute('title', tip);
+    }
+    const tag = sec.querySelector('.mv-keysig-tag');
+    if (tag) tag.textContent = tip;
+    const titleEl = sec.querySelector('.mv-title');
+    if (titleEl) titleEl.setAttribute('title', tip);
+    const note = sec.querySelector('.mv-sheet-note');
+    if (note) note.textContent = mfsNoteHtml(song, key, cfg);
+    const lyr = sec.querySelector('.mfs-lyrics-wrap');
+    if (lyr) lyr.innerHTML = mfsLyricsInnerHtml(song, res.item, key);
+    if (medleyFsViewFor(song) === 'score') paintMedleySheetOverlay(song, key);
+    try { applyMfsWidths(); } catch (e) {}
+  }
+  // 카드 머리의 −1/+1 — 그 곡만 '개별 키'로 바꾼다(묶음 키와 같아지면 개별 지정 해제)
+  function stepMedleyItemKey(songId, dir) {
+    if (keyLocked) { showToast('키 잠금 중이에요 · 🔓 잠금 해제를 눌러 주세요', 2200); return; }
+    const store = loadMedleyStore();
+    const m = currentMedley(store);
+    const song = medleySongById(songId);
+    const it = m && (m.items || []).find(x => x.songId === songId);
+    if (!m || !it || !song || !dir) return;
+    const cur = effectiveMedleyItemKey(it, m);
+    const i = KEYS12.indexOf(cur);
+    if (i < 0) return;
+    const next = KEYS12[(i + dir + 12) % 12];
+    it.key = (next === m.key) ? null : next;
+    if (!saveMedleyStore(store)) return;
+    updateMedleyCard(songId);
+    const eff = effectiveMedleyItemKey(it, m);
+    showToast(`${song.title} ${keyLabel(eff)}키${it.key ? ' · 개별 키' : ' · 묶음 키 따름'}`, 1600);
+  }
+  // 곡 하나만 악보 ↔ 가사로 바꾼다 (다른 곡·전역 모드는 그대로).
+  function applyMedleyFsSectionView(id) {
+    const s = medleySongMap().get(id);
+    const content = document.getElementById('mfsContent');
+    if (!s || !s.sheetUrl || !content) return;
+    let sec = null;
+    content.querySelectorAll('.mv-song').forEach(x => { if (x.getAttribute('data-mfs-song') === id) sec = x; });
+    if (!sec) return;
+    const view = medleyFsViewFor(s);
+    sec.setAttribute('data-view', view);
+    const btn = sec.querySelector('[data-mfs-view]');
+    if (btn) {
+      btn.textContent = view === 'score' ? '📝' : '🎼';
+      btn.setAttribute('aria-pressed', view === 'lyrics' ? 'true' : 'false');
+      btn.setAttribute('aria-label', s.title + (view === 'score' ? ' 가사 보기로 전환' : ' 악보 보기로 전환'));
+      btn.title = view === 'score' ? '📝 가사 보기' : '🎼 악보 보기';
+    }
+    if (view === 'score') {
+      const img = sec.querySelector('.mv-sheet-img');
+      if (img && !img.getAttribute('src')) img.src = img.getAttribute('data-src');
+      const res = mfsResolved().items.find(e => e.song.id === id);
+      if (res) paintMedleySheetOverlay(s, res.key);
+    }
+    try { applyMfsWidths(); } catch (e) {}
+  }
+  // ══ v6.8: 카드 탭 → 그 곡만 단독 전체화면(예배 모드 화면) → 키 변경(개별 키) → 보던 자리로 복귀 ══
+  function openMfsSolo(songId) {
+    if (!medleyFsOpen || mfsSolo !== null) return;
+    const e = mfsResolved().items.find(x => x.song.id === songId);
+    if (!e || !e.song.sheetUrl) return;
+    const body = document.getElementById('mfsBody');
+    mfsSoloScroll = body ? Math.round(body.scrollLeft) : 0;
+    mfsSoloScrollTop = body ? Math.round(body.scrollTop) : 0;
+    mfsSolo = songId;
+    medleySoloId = songId;   // 단독 보기 동안 이 곡의 키는 묶음 항목(개별 키)에서 읽고 쓴다
+    try { v63ImmersiveHintHide(); } catch (err) {}
+    openFullscreen(e.song, { origin: 'medley' });
+    const fv = document.getElementById('fsViewer');
+    if (fv) fv.classList.add('solo-above');
+    psdAddLayer('fsSolo');
+  }
+  function exitMfsSolo() {
+    if (mfsSolo === null) return;
+    const scroll = mfsSoloScroll, scrollTop = mfsSoloScrollTop;
+    mfsSolo = null;
+    psdRemoveLayer('fsSolo');
+    const v = document.getElementById('fsViewer');
+    if (v) { v.classList.remove('open'); v.classList.remove('bar-hidden'); v.classList.remove('mv-ui-hidden'); v.classList.remove('mode-multi'); v.classList.remove('solo-above'); v.setAttribute('aria-hidden', 'true'); }
+    const fbody = document.getElementById('fsBody');
+    if (fbody) { fbody.scrollTop = 0; fbody.scrollLeft = 0; }
+    try { resetFsSwipeVisual(); } catch (err) {}
+    fsState.open = false; fsState.song = null; fsMode = 'single';
+    medleySoloId = null;
+    document.documentElement.classList.add('fs-lock');
+    try { v63SyncImmersive(); } catch (err) {}
+    try { renderMedleyFs(); } catch (err) {}
+    const body = document.getElementById('mfsBody');
+    if (body) { body.scrollLeft = scroll; body.scrollTop = scrollTop; }
+    requestAnimationFrame(() => {
+      try {
+        const b = document.getElementById('mfsBody');
+        if (b && medleyFsOpen && mfsSolo === null) { b.scrollLeft = scroll; b.scrollTop = scrollTop; applyMfsWidths(); }
+      } catch (err) {}
+    });
+    try { updateKeyLockUI(); } catch (err) {}
+    try { updateWorshipWake(); } catch (err) {}
+  }
+  // 묶음 카드 탭 판정 — ① 상단 바가 숨겨진 상태면 첫 탭은 상단 바 표시 ② 보이는 상태에서 곡 카드(악보 이미지)를
+  // 톡 치면 그 곡만 단독 전체화면 ③ 8px 넘게 밀었으면(가로 스크롤·드래그) 아무 일도 하지 않는다
+  function v68MfsTapAction(target) {
+    const el = document.getElementById('medleyFs');
+    if (!el || !el.classList.contains('open') || mfsSolo !== null) return;
+    if (!v63CanToggleChrome(target)) return;   // 버튼·입력칸 위 탭은 크롬을 토글하지 않는다(숨김 상태에서도 버튼은 버튼대로 동작)
+    if (el.classList.contains('mfs-ui-hidden')) { v63ToggleChrome('medley'); return; }
+    const card = target && target.closest ? target.closest('#mfsContent .mv-song') : null;
+    if (!card) return;
+    if (!card.querySelector('.mv-sheet-frame')) return;
+    openMfsSolo(card.getAttribute('data-mfs-song'));
+  }
+  function v68BindMfsTap(el) {
+    if (!el || el.__v68TapBound) return;
+    el.__v68TapBound = true;
+    const MOVE = 8;
+    let t = null;
+    el.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) t = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now(), moved: false };
+      else t = null;
+    }, { passive: true });
+    el.addEventListener('touchmove', (e) => {
+      if (!t) return;
+      if (Math.hypot(e.touches[0].clientX - t.x, e.touches[0].clientY - t.y) > MOVE) t.moved = true;
+    }, { passive: true });
+    el.addEventListener('touchcancel', () => { t = null; }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      if (!t) return;
+      const s = t; t = null;
+      if (e.changedTouches.length !== 1) return;
+      const tt = e.changedTouches[0];
+      if (s.moved || Math.hypot(tt.clientX - s.x, tt.clientY - s.y) > MOVE || Date.now() - s.at > 500) return;
+      v68MfsTapAction(e.target);
+    }, { passive: true });
+    let p = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      p = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!p || e.pointerId !== p.id) return;
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > MOVE) p.moved = true;
+    });
+    el.addEventListener('pointerup', (e) => {
+      if (!p || e.pointerId !== p.id) return;
+      const s = p; p = null;
+      if (s.moved || Math.hypot(e.clientX - s.x, e.clientY - s.y) > MOVE) return;
+      v68MfsTapAction(e.target);
+    });
+    el.addEventListener('pointercancel', () => { p = null; });
+  }
 
   async function openMedleyFs() {
     const store = loadMedleyStore();
@@ -8642,13 +9107,16 @@
       showToast('묶음에 곡을 먼저 담아 주세요', 2000);
       return;
     }
-    const problems=m.items.filter(it=>{const song=map.get(it.songId);if(!song)return true;const blocks=parseSongBlocks(song);return (blocks.length&&!medleySelectedParts(it,blocks).length)||(!blocks.length&&!song.sheetUrl);});
-    if(problems.length&&!(await appConfirm(problems.length+'곡의 선택 구간 또는 자료가 비어 있습니다. 그대로 시작할까요?','그대로 시작')))return;
+    const problems = m.items.filter(it => { const song = map.get(it.songId); if (!song) return true; const blocks = parseSongBlocks(song); return (blocks.length && !medleySelectedParts(it, blocks).length) || (!blocks.length && !song.sheetUrl); });
+    if (problems.length && !(await appConfirm(problems.length + '곡의 선택 구간 또는 자료가 비어 있습니다. 그대로 시작할까요?', '그대로 시작'))) return;
     // v5.3: 뒤로가기로 묶음 편집 모달에 돌아올 수 있도록 모달을 닫지 않고 전체화면 아래에 둔다 (×·Esc로 닫을 때는 closeMedleyFs가 모달까지 닫는다)
     medleyFsOpen = true;
-    // v6.5: 열 때마다 '악보 우선' 기본값으로 시작한다 (곡별 선택도 비운다)
+    // v6.5: 열 때마다 '악보 우선' 기본값 · 태블릿은 가로 나란히 3곡, 휴대폰은 세로 이어 보기로 시작한다
     medleyFsMode = 'score';
     Object.keys(medleyFsSongView).forEach(k => { delete medleyFsSongView[k]; });
+    mfsLayout = (window.innerWidth >= 768) ? 'cols' : 'rows';
+    mfsCols = 3; mfsZoom = 1; mfsSolo = null; medleySoloId = null;
+    setMfsKeyDrawer(false);
     psdAddLayer('medleyFs');
     const el = document.getElementById('medleyFs');
     if (!el) return;
@@ -8659,7 +9127,7 @@
     document.documentElement.classList.add('fs-lock');
     renderMedleyFs();
     const b = document.getElementById('mfsBody');
-    if (b) b.scrollTop = 0;
+    if (b) { b.scrollTop = 0; b.scrollLeft = 0; }
     updateWorshipWake();
     updateKeyLockUI();
   }
@@ -8667,9 +9135,15 @@
   // 묶음 전체화면 UI만 닫는다 (뒤로가기: 아래의 묶음 편집 모달을 그대로 보여 준다)
   function hideMedleyFs() {
     if (!medleyFsOpen) return;
+    if (mfsSolo !== null) { exitMfsSolo(); return; }   // 단독 보기가 열려 있으면 한 단계만 닫는다
     Object.keys(medleyFsSongView).forEach(k => { delete medleyFsSongView[k]; });
     medleyFsMode = 'score';
     medleyFsOpen = false;
+    medleySoloId = null;
+    const drawer = document.getElementById('mfsKeyDrawer');
+    if (drawer) drawer.hidden = true;
+    const dbtn = document.getElementById('mfsKeyDrawerBtn');
+    if (dbtn) dbtn.setAttribute('aria-expanded', 'false');
     const el = document.getElementById('medleyFs');
     if (el) { el.classList.remove('open'); el.classList.remove('mfs-ui-hidden'); el.setAttribute('aria-hidden', 'true'); }
     try { v63SyncImmersive(); } catch (e) {}
@@ -8695,7 +9169,9 @@
   }
 
   function onMfsContentClick(e) {
-    const vbtn = e.target.closest('[data-mfs-view]');
+    const kb = e.target && e.target.closest ? e.target.closest('[data-mfs-key-step]') : null;
+    if (kb) { stepMedleyItemKey(kb.getAttribute('data-mfs-key-step'), parseInt(kb.getAttribute('data-dir'), 10) || 0); return; }
+    const vbtn = e.target && e.target.closest ? e.target.closest('[data-mfs-view]') : null;
     if (!vbtn) return;
     const id = vbtn.getAttribute('data-mfs-view');
     const s = medleySongMap().get(id);
@@ -8722,10 +9198,22 @@
     if (modeScoreBtn) modeScoreBtn.onclick = () => setMedleyFsMode('score');
     const modeLyricsBtn = document.getElementById('mfsModeLyrics');
     if (modeLyricsBtn) modeLyricsBtn.onclick = () => setMedleyFsMode('lyrics');
+    const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+    on('mfsLayoutCols', () => setMfsLayout('cols'));
+    on('mfsLayoutRows', () => setMfsLayout('rows'));
+    on('mfsCols2', () => setMfsCols(2));
+    on('mfsCols3', () => setMfsCols(3));
+    on('mfsCols4', () => setMfsCols(4));
+    on('mfsColsAll', () => setMfsCols(0));
+    on('mfsImmBtn', () => v63ToggleChrome('medley'));
+    on('mfsMinus', () => stepMfsZoom(-1));
+    on('mfsPlus', () => stepMfsZoom(1));
+    on('mfsFit', () => setMfsZoom(1));
+    on('mfsKeyDrawerBtn', () => { const d = document.getElementById('mfsKeyDrawer'); setMfsKeyDrawer(!!(d && d.hidden)); });
     const keyGrid = document.getElementById('mfsKeyGrid');
     if (keyGrid) keyGrid.addEventListener('click', (e) => {
       const b = e.target.closest('[data-mfs-key]');
-      if (b) setMedleyKey(b.getAttribute('data-mfs-key'));
+      if (b) { setMedleyKey(b.getAttribute('data-mfs-key')); setMfsKeyDrawer(false); }
     });
     const kd = document.getElementById('mfsKeyDown');
     if (kd) kd.onclick = () => stepMedleyKey(-1);
@@ -8739,7 +9227,12 @@
     if (fu) fu.onclick = () => stepMedleyFont(0.1);
     document.addEventListener('keydown', (e) => {
       // v5.6: Esc는 안드로이드 뒤로가기와 똑같이 한 단계만 닫는다 (묶음 편집 모달 유지)
-      if (e.key === 'Escape' && medleyFsOpen) { e.preventDefault(); hideMedleyFs(); }
+      // v6.8: 단독 전체화면(#fsViewer)이 위에 열려 있으면 그쪽 Esc 처리가 먼저 끝낸다(defaultPrevented)
+      if (e.key === 'Escape' && medleyFsOpen && !e.defaultPrevented) {
+        e.preventDefault();
+        if (mfsSolo !== null) { exitMfsSolo(); return; }
+        hideMedleyFs();
+      }
     });
     refreshMedleyEntry();
   }
@@ -8905,7 +9398,7 @@
     if(typeof originalMarkup!=='string'||!marker.test(originalMarkup)){showToast('HTML 내장 저장에 실패했어요. 원본 파일을 확인해 주세요.');return;}
     const html=originalMarkup.replace(marker,()=> 'const EMBEDDED_SHEETS = '+JSON.stringify(assets)+';');
     const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
-    const a=document.createElement('a');a.href=url;a.download='praise-sheet-drawer-v6.7-embedded.html';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},1800);
+    const a=document.createElement('a');a.href=url;a.download='praise-sheet-drawer-v6.8-embedded.html';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},1800);
     const embeddedCount=Object.keys(assets).length;
     showToast(embeddedCount
       ? '악보 이미지 '+embeddedCount+'장만 내장한 HTML을 만들었어요. 키·콘티·메모·사용자 곡은 JSON 백업으로 따로 보관하세요.'
@@ -11525,6 +12018,7 @@
     if (mode === 'medley') {
       if (!m || !m.classList.contains('open')) return;
       m.classList.toggle('mfs-ui-hidden');
+      try { applyMfsWidths(); } catch (e) {}
       v63SyncImmersive();
       if (m.classList.contains('mfs-ui-hidden')) v63ImmersiveHintShow(); else v63ImmersiveHintHide();
       return;
@@ -11588,20 +12082,21 @@
     const mvBody = document.getElementById('mvBody');
     if (mvBody) v67BindMvTap(mvBody);
     const mfsBody = document.getElementById('mfsBody');
-    if (mfsBody) v63BindTapToggle(mfsBody, 'medley');
+    if (mfsBody) v68BindMfsTap(mfsBody);
     v63SyncImmersive();
   }
 
   // ══ v6.3: 상단 바 높이가 바뀌면(화면 꺼짐 방지 배지가 늦게 뜸 · 진행 메모 · 한꺼번에 보기 단추 · 글자 크기 · 줄바꿈)
   //          악보 영역의 위 여백(padding-top)을 다시 계산해 악보 첫 부분이 바 밑에 가리지 않게 한다 ══
   function initV63BarFit() {
-    const bars = [document.getElementById('fsBar'), document.getElementById('mvBar'), document.getElementById('mfsBar')].filter(Boolean);
+    const bars = [document.getElementById('fsBar'), document.getElementById('mvBar'), document.getElementById('mfsBar'), document.getElementById('mfsKeyDrawer')].filter(Boolean);
     let raf = 0;
     const refit = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
         try { if (fsState.open && typeof fsMode !== 'undefined') { if (fsMode === 'multi') applyMvWidths(); else updateFsFit(); } } catch (e) {}
+        try { if (typeof medleyFsOpen !== 'undefined' && medleyFsOpen) applyMfsWidths(); } catch (e) {}
       });
     };
     if (typeof ResizeObserver !== 'undefined') {
