@@ -1,5 +1,5 @@
-/* 물댐 찬양 v6.9 — Service Worker (오프라인 앱 셸 · 지연 업데이트) */
-const CACHE_NAME = 'praise-sheet-pwa-v6.9-1';
+/* 물댐 찬양 v7.0 — Service Worker (오프라인 앱 셸 · 지연 업데이트) */
+const CACHE_NAME = 'praise-sheet-pwa-v7.0-1';
 
 /* 프리캐시 목록: 앱 셸(index/manifest/privacy) 4 + 아이콘 5 + 파비콘 1 = 10개 · 내장 악보 이미지 0장 */
 const PRECACHE_URLS = [
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  /* v6.0~v6.9: 예전 내장 악보 경로(/sheets/…)는 공개 배포물에서 제거됐다 — 브라우저 HTTP 캐시에 남은 사본도 내보내지 않는다 */
+  /* v6.0~v7.0: 예전 내장 악보 경로(/sheets/…)는 공개 배포물에서 제거됐다 — 브라우저 HTTP 캐시에 남은 사본도 내보내지 않는다 */
   if (/\/sheets\//.test(url.pathname)) {
     event.respondWith(new Response('Not Found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }));
     return;

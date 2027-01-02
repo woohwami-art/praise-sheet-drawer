@@ -1766,6 +1766,96 @@
       padding: 4px calc(env(safe-area-inset-right) + 8px) 4px calc(env(safe-area-inset-left) + 8px);
     }
   }
+
+  /* ══ v7.0: A4 한글(.hwpx) 콘티지 ═══════════════════════════════════════════ */
+  /* 입구 버튼 — 묶음 찬양 모달 · 예배 모드 시작 화면 */
+  .md-hwpx-btn { width: 100%; min-height: 46px; margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+  .md-hwpx-bar { display: flex; margin: 0 0 10px; }
+  .md-hwpx-top { flex: 1 1 auto; min-height: 44px; font-size: 13.5px; font-weight: 700; }
+  .setlist-hwpx-btn { width: 100%; min-height: 46px; margin-top: 8px; font-size: 14px; font-weight: 700; }
+
+  /* 편집기 모달 */
+  .hx-modal { max-width: 1020px; width: 100%; padding: 0; display: flex; flex-direction: column; overflow: hidden; max-height: calc(100dvh - 24px); }
+  .hx-modal .modal-head { position: static; top: auto; margin: 0; padding: 13px 18px 10px; border-bottom: 1px solid var(--border); background: var(--surface); flex: 0 0 auto; }
+  .hx-modal .modal-head h2 { font-size: 17px; }
+  .hx-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 18px 8px; -webkit-overflow-scrolling: touch; }
+  .hx-foot { flex: 0 0 auto; display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 18px 13px; border-top: 1px solid var(--border); background: var(--surface); }
+  .hx-foot-note { flex: 1 1 160px; min-width: 0; font-size: 12px; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
+  .hx-foot-btns { display: flex; gap: 8px; margin-left: auto; }
+  .hx-foot-btns button { min-height: 46px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+  /* 문서 제목 · 빠른 배치 */
+  .hx-top { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .hx-label { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+  .hx-title-in { width: 100%; min-height: 46px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 700; box-sizing: border-box; }
+  .hx-quick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hx-quick-lab { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-right: 2px; }
+  .hx-quick-hint { font-size: 11.5px; color: var(--ink-muted); }
+  .hx-hint { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-muted); word-break: keep-all; }
+  .hx-hint b { color: var(--ink); }
+  .hx-chip { min-height: 38px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; }
+  .hx-chip.active { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+
+  /* 쪽 카드 */
+  .hx-page { border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin: 0 0 12px; background: var(--surface); }
+  .hx-page-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .hx-page-no { font-size: 14px; font-weight: 800; margin-right: 2px; }
+  .hx-page-head .hx-grow { flex: 1 1 8px; }
+  .hx-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+  .hx-seg button { min-width: 46px; min-height: 36px; padding: 0 10px; border: 0; background: transparent; color: var(--ink); font-size: 13px; font-weight: 700; }
+  .hx-seg button + button { border-left: 1px solid var(--border); }
+  .hx-seg button.active { background: var(--accent-fill); color: #fff; }
+  .hx-icobtn { min-width: 40px; min-height: 36px; padding: 0 8px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1; }
+  .hx-icobtn.hx-del { color: var(--danger); }
+
+  .hx-page-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 780px) {
+    .hx-page-layout { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); align-items: start; }
+  }
+  .hx-slots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (min-width: 560px) {
+    .hx-slots { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  }
+  .hx-slot { border: 1px solid var(--border); border-radius: 10px; padding: 8px 9px 9px; background: var(--bg); min-width: 0; }
+  .hx-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+  .hx-slot-no { font-size: 12px; font-weight: 800; color: var(--ink-muted); }
+  .hx-slot-btns { display: inline-flex; gap: 4px; }
+  .hx-slot-btns .hx-icobtn { min-width: 38px; min-height: 34px; }
+  .hx-lab { width: 100%; min-height: 42px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 700; box-sizing: border-box; }
+  .hx-lchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0 6px; }
+  .hx-lchip { min-height: 28px; padding: 0 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink-muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .hx-lchip.active { border-color: var(--accent); color: var(--accent); }
+  .hx-song { width: 100%; min-height: 42px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 13.5px; box-sizing: border-box; }
+  .hx-addpage { width: 100%; min-height: 44px; font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+
+  /* A4 가로 미니 미리보기 (종이색은 항상 흰색·검정 글씨) */
+  .hx-pv { position: relative; aspect-ratio: 297 / 210; width: 100%; background: #FFFFFF; color: #111111; border: 1px solid #B9C6CD; border-radius: 4px; overflow: hidden; container-type: inline-size; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10); font-family: '함초롬바탕', 'Batang', '바탕', 'Noto Serif CJK KR', serif; }
+  .hx-pv-title { position: absolute; left: 2.5%; right: 2.5%; top: 3.9%; height: 3.1%; display: flex; align-items: center; justify-content: center; font-size: 2.05cqw; font-size: max(2.05cqw, 6px); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hx-pv-tbl { position: absolute; left: 4.5%; right: 4.5%; top: 7.5%; height: 84.7%; display: grid; grid-template-columns: repeat(var(--c, 3), minmax(0, 1fr)); grid-template-rows: 3.0% minmax(0, 1fr); gap: 1px; background: #222222; border: 1px solid #222222; box-sizing: border-box; }
+  .hx-pv-lab { background: #FFFFFF; font-size: 1.4cqw; font-size: max(1.4cqw, 4.6px); line-height: 1; padding: 0 0.8cqw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; align-self: stretch; display: flex; align-items: center; }
+  .hx-pv-cell { background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden; min-width: 0; min-height: 0; }
+  .hx-pv-cell img { max-width: 97%; max-height: 97%; width: auto; height: auto; object-fit: contain; display: block; }
+  .hx-pv-empty { background: #FAFAFA; }
+  .hx-pv-num { position: absolute; left: 0; right: 0; bottom: 1.6%; text-align: center; font-size: 1.5cqw; font-size: max(1.5cqw, 5.5px); line-height: 1; }
+
+  /* 좁은 화면: 꼬리 버튼 두 개가 한 줄을 나눠 쓴다 */
+  @media (max-width: 520px) {
+    .hx-page-head { gap: 4px; }
+    .hx-seg button { min-width: 40px; padding: 0 6px; }
+    .hx-icobtn { min-width: 36px; min-height: 34px; padding: 0 6px; }
+    .hx-page-no { font-size: 13px; }
+    .hx-foot { padding: 9px 12px 11px; }
+    .hx-foot-note { flex-basis: 100%; }
+    .hx-foot-btns { width: 100%; margin-left: 0; }
+    .hx-foot-btns button { flex: 1 1 0; padding: 0 8px; }
+    .hx-body { padding: 10px 12px 6px; }
+    .hx-modal .modal-head { padding: 11px 14px 9px; }
+  }
+  @supports not (container-type: inline-size) {
+    .hx-pv-title { font-size: 10px; }
+    .hx-pv-lab { font-size: 7px; padding: 1px 3px; }
+    .hx-pv-num { font-size: 7px; }
+  }
 </style>
 </head>
 <body>
@@ -1786,7 +1876,7 @@
     </svg>
     <div class="hero-top">
       <div>
-        <h1>물댐 찬양 <small class="version-tag">v6.9</small> <small class="content-tag" id="contentTag">빈 앱 · 기기 보관</small></h1>
+        <h1>물댐 찬양 <small class="version-tag">v7.0</small> <small class="content-tag" id="contentTag">빈 앱 · 기기 보관</small></h1>
         <p class="hero-sub" id="summaryText">코드별로 분류된 찬양곡을 바로 찾아보세요</p>
       </div>
       <div class="hero-actions">
@@ -2115,7 +2205,7 @@
 <!-- Local image manager -->
 <div class="modal-backdrop" id="assetsModal"><div class="modal">
   <div class="modal-head"><h2>악보 이미지 관리</h2><button class="btn-ghost" type="button" data-close="assetsModal">닫기</button></div>
-  <p class="asset-help">v6.9에는 기본 악보가 없어요. 내 악보 사진은 곡 상세의 ‘수정’에서 바꿀 수 있어요.</p>
+  <p class="asset-help">v7.0에는 기본 악보가 없어요. 내 악보 사진은 곡 상세의 ‘수정’에서 바꿀 수 있어요.</p>
   <label class="btn-primary asset-file">원본 이미지 여러 장 연결<input id="assetFiles" type="file" accept="image/jpeg,.jpg,.jpeg" multiple></label>
   <label class="std-toggle" for="assetStdToggle"><input type="checkbox" id="assetStdToggle" checked> 자동 표준화 (흰 배경·선명하게)</label>
   <label class="std-toggle std-toggle-strong" for="assetStdStrong"><input type="checkbox" id="assetStdStrong"> 강하게 보정 (이미 밝은 사진도 선명하게)</label>
@@ -2395,6 +2485,24 @@
   </div>
 </div>
 
+<!-- v7.0: A4 한글(.hwpx) 콘티지 편집기 -->
+<div class="modal-backdrop" id="hwpxModal" aria-hidden="true">
+  <div class="modal hx-modal" role="dialog" aria-label="A4 한글(.hwpx) 콘티지">
+    <div class="modal-head">
+      <h2>📄 A4 한글(.hwpx) 콘티지</h2>
+      <button class="btn-ghost" type="button" data-close="hwpxModal">닫기</button>
+    </div>
+    <div id="hxBody" class="hx-body"></div>
+    <div class="hx-foot">
+      <div class="hx-foot-note" id="hxFootNote">한 쪽에 몇 곡이든 놓고, 받는 사람이 한글에서 곡 그림을 하나씩 클릭해 고칠 수 있는 .hwpx 파일로 저장해요.</div>
+      <div class="hx-foot-btns">
+        <button type="button" class="btn-primary" id="hxSaveBtn">📥 한글(.hwpx) 저장</button>
+        <button type="button" class="btn-secondary" id="hxShareBtn">💬 카톡 공유</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- v5.7: 기도제목 · 메모 Modal -->
 <div class="modal-backdrop" id="notesModal">
   <div class="modal notes-modal">
@@ -2525,7 +2633,7 @@
       <b>보내기 전에 확인해 주세요.</b> 아래 5가지 항목만 Google 설문으로 전송됩니다. 이름·연락처·기도제목·곡 데이터는 자동으로 붙지 않아요. 이 앱은 아무것도 자동으로 보내지 않으며, 버튼을 눌러 직접 보낼 때만 전달돼요. 설문은 Google 설문(Forms)으로 전송되며 Google 개인정보 처리 정책이 적용됩니다. 이름·연락처를 요구하지 않는 자발적 의견이에요(완전 익명이라고 약속하지 않아요).
       <ul class="fb-list" style="list-style:none;padding-left:0;">
         <li>① 문의 유형(고정 선택지) — 아래에서 고르기</li>
-        <li>② 앱 버전(자동 입력) — <span id="fbVersion">v6.9</span></li>
+        <li>② 앱 버전(자동 입력) — <span id="fbVersion">v7.0</span></li>
         <li>③ 화면 이름(고정 목록만 — 곡 제목·팀 이름 없음) — 아래에서 고르기</li>
         <li>④ 내용(내가 직접 쓴 글 · 최대 500자 · 설문 주소에 미리 채우지 않음)</li>
         <li>⑤ 확인 체크박스(필수) — “이름·연락처·기도제목 등 개인정보를 적지 않았습니다.”</li>
@@ -2735,7 +2843,7 @@
   // 백업 JSON 만들기·검사하기 (localStorage 값은 문자열 그대로 보존)
   const BACKUP_APP = 'praise-sheet-drawer';
   const BACKUP_VERSION = 3;
-  const APP_VERSION = '6.9'; // v5.6: 백업 JSON에 앱 버전 메타데이터 포함 (기존 파일 복원은 그대로 허용) · v5.7: 기도제목·메모(notes) 추가 · v5.8: 🎧 가이드 음원·콘티 연속 재생 플레이어 · v5.9: 전조 후 이전 화면 복귀 · 한꺼번에 보기 · 커스텀 곡 ChordPro·오버레이 편집 · 묶음 곡 추가 검색
+  const APP_VERSION = '7.0'; // v5.6: 백업 JSON에 앱 버전 메타데이터 포함 (기존 파일 복원은 그대로 허용) · v5.7: 기도제목·메모(notes) 추가 · v5.8: 🎧 가이드 음원·콘티 연속 재생 플레이어 · v5.9: 전조 후 이전 화면 복귀 · 한꺼번에 보기 · 커스텀 곡 ChordPro·오버레이 편집 · 묶음 곡 추가 검색
   // v5.7 콘텐츠 갱신(2026.12.29): 기능 변경 없이 악보 16곡(새 4곡 추가 + 믿음으로 서리라 악보 교체) — 앱 버전은 v5.7 그대로
   const CONTENT_VERSION = '2026.12.30';
   const SHEET_COUNT = 0;
@@ -3817,7 +3925,7 @@
     const major = parseInt(sv.split('.')[0], 10);
     if (!sv) errors.push('schemaVersion이 없어요.');
     else if (isNaN(major) || major < 6) errors.push('지원하지 않는 스키마 버전이에요: ' + sv.slice(0, 16));
-    else if (major > 6) errors.push('이 앱(v6.9)보다 새로운 버전의 패키지예요(' + sv.slice(0, 16) + ') · 앱을 업데이트한 뒤 가져와 주세요.');
+    else if (major > 6) errors.push('이 앱(v7.0)보다 새로운 버전의 패키지예요(' + sv.slice(0, 16) + ') · 앱을 업데이트한 뒤 가져와 주세요.');
     const clean = { schemaVersion: sv, kind: SHARE_KIND, title: typeof obj.title === 'string' ? obj.title.trim().slice(0, 60) : '', packageId: typeof obj.packageId === 'string' ? obj.packageId.slice(0, 64) : '', exportedAt: typeof obj.exportedAt === 'string' ? obj.exportedAt.slice(0, 40) : '', allow: {}, copyrightConfirm: {}, songs: [], conti: null, ignoredCount: 0 };
     if (obj.allow && typeof obj.allow === 'object' && !Array.isArray(obj.allow)) {
       ['titles', 'keys', 'tempo', 'topics', 'structure', 'flowNotes', 'links', 'overlayCoordinates', 'chordpro', 'lyrics', 'images'].forEach(k => { clean.allow[k] = obj.allow[k] === true; });
@@ -6316,6 +6424,7 @@
       startWrap.innerHTML = `
         <button type="button" class="btn-primary setlist-start-btn" id="startWorshipBtn">예배 모드로 시작 ▶</button>
         <button type="button" class="btn-secondary setlist-audio-btn" id="startContiAudioBtn">▶ 콘티 연속 재생</button>
+        <button type="button" class="btn-secondary setlist-hwpx-btn" id="startHwpxBtn" data-hx-open="worship">📄 A4 한글(.hwpx) 콘티지</button>
         <div class="setlist-audio-note" id="audioSupportNote">${audioReadyCount ? `🎧 가이드 음원이 있는 곡 ${audioReadyCount}/${list.length}곡을 콘티 순서대로 재생해요` : '🎧 가이드 음원이 있는 곡이 아직 없어요 · 곡 상세 화면에서 음원을 추가해 주세요'}</div>
         <div class="setlist-start-note" id="wakeSupportNote"></div>`;
       body.appendChild(startWrap);
@@ -6685,7 +6794,7 @@
   // 데스크톱: 전체화면이 아닐 때 Esc → 열려 있는 가장 위 모달 닫기
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || e.defaultPrevented || fsState.open || medleyFsOpen) return;
-    const openIds = ['confirmModal','pinModal','feedbackModal','cropModal','overlayModal','noteEditorModal','notesModal','assetsModal','backupModal', 'addModal', 'medleyModal', 'setlistModal', 'detailModal'];
+    const openIds = ['hwpxModal','confirmModal','pinModal','feedbackModal','cropModal','overlayModal','noteEditorModal','notesModal','assetsModal','backupModal', 'addModal', 'medleyModal', 'setlistModal', 'detailModal'];
     for (const id of openIds) {
       const el = document.getElementById(id);
       if (el && el.classList.contains('open')) { closeModal(id); return; }
@@ -7475,7 +7584,7 @@
         <label class="bk-radio" for="bkModeOverwrite"><input type="radio" name="bkRestoreMode" id="bkModeOverwrite" value="overwrite"> <span><b>덮어쓰기</b> (내 기기 전체 복원) — 같은 항목을 백업 내용으로 바꿔요.</span></label>
         <p class="bk-mode-warn" id="bkOverwriteWarn" hidden>⚠️ 덮어쓰기는 내 기기에 있는 같은 곡의 가사·악보·키 설정을 백업 내용으로 바꿔요. 필요할 때만 골라 주세요.</p>
       </div>
-      <label class="bk-file-label" for="bkFile">복원할 .json 백업 파일을 골라 주세요 (v5.6~v6.9 백업·공유용 백업 그대로 복원돼요 · 악보 이미지는 IndexedDB로 저장)</label>
+      <label class="bk-file-label" for="bkFile">복원할 .json 백업 파일을 골라 주세요 (v5.6~v7.0 백업·공유용 백업 그대로 복원돼요 · 악보 이미지는 IndexedDB로 저장)</label>
       <input type="file" id="bkFile" class="bk-file" accept=".json,application/json">
       <div id="bkError"></div>
       <div id="bkPreview"></div>
@@ -8397,6 +8506,7 @@
         <input type="text" id="mdTitleInput" class="md-title-input" maxlength="40" aria-label="묶음 제목" value="${escapeHtml(m.title)}">
         ${delBox}
       </div>
+      <div class="md-hwpx-bar"><button type="button" class="btn-secondary md-hwpx-top" id="mdHwpxTopBtn" data-hx-open="medley">📄 A4 한글(.hwpx) 콘티지 — 한 쪽에 1·2·3곡 편집·출력</button></div>
       <div class="md-keyblock">
         <div class="md-key-head">
           <span class="md-key-label">묶음 목표 키</span>
@@ -8416,6 +8526,7 @@
       ${pickerHtml}
       <button type="button" class="btn-primary md-fs-btn" id="mdStartFs" data-md-act="start-fs">이어 부르기 전체화면 보기 ▶</button>
       <button type="button" class="btn-secondary md-audio-btn" id="mdStartAudio" data-md-act="start-audio">▶ 묶음 연속 재생</button>
+      <button type="button" class="btn-secondary md-hwpx-btn" id="mdHwpxBtn" data-hx-open="medley">📄 A4 한글(.hwpx) 콘티지</button>
       <div class="md-audio-note">${audioReadyCount ? `🎧 가이드 음원이 있는 곡 ${audioReadyCount}곡을 묶음 순서대로 재생해요` : '🎧 가이드 음원이 있는 곡이 아직 없어요 · 곡 상세 화면에서 음원을 추가해 주세요'}</div>
       <div class="md-preview-wrap">
         <div class="md-preview-label">이어 부르기 미리보기 <span>선택한 구간만 차례로 이어집니다</span></div>
@@ -9512,7 +9623,7 @@
     if(typeof originalMarkup!=='string'||!marker.test(originalMarkup)){showToast('HTML 내장 저장에 실패했어요. 원본 파일을 확인해 주세요.');return;}
     const html=originalMarkup.replace(marker,()=> 'const EMBEDDED_SHEETS = '+JSON.stringify(assets)+';');
     const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
-    const a=document.createElement('a');a.href=url;a.download='praise-sheet-drawer-v6.9-embedded.html';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},1800);
+    const a=document.createElement('a');a.href=url;a.download='praise-sheet-drawer-v7.0-embedded.html';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},1800);
     const embeddedCount=Object.keys(assets).length;
     showToast(embeddedCount
       ? '악보 이미지 '+embeddedCount+'장만 내장한 HTML을 만들었어요. 키·콘티·메모·사용자 곡은 JSON 백업으로 따로 보관하세요.'
@@ -12239,6 +12350,904 @@
   initSwUpdateNotice();
   // v6.0: IndexedDB 이미지 캐시를 읽고, v5.9 localStorage 이미지를 5단계로 이관한다
   try { initMediaStore().catch(function () { mediaStoreOk = (mediaStoreOk === null ? false : mediaStoreOk); updateMediaReadOnlyBanner(); updateStorageWarning(); }); } catch (e) {}
+  // ═══════════════════════════════════════════════════════════════════════
+  // v7.0 — A4 가로 한글(.hwpx) 콘티지 생성기
+  //  · 순수 JS · 오프라인 · 외부 라이브러리 0 · 0원
+  //  · 구조 기준: documents/20270103-praise-hwp-4pages/20270103 주일낮예배(찬양).hwpx
+  //      - OCF ZIP: mimetype 첫 엔트리 무압축(store) · Contents/header.xml · Contents/section0.xml
+  //        · Contents/content.hpf · BinData/imageN.*  (압축은 모두 store: 이미지가 원래 압축 형식이라 그대로 담아도 작다)
+  //      - A4 가로 84189 × 59528 HWPUNIT · 쪽 여백 0 · 함초롬바탕
+  //      - 한 쪽 = [제목 문단(18pt 가운데)] + [표 2행 × 1~3열 : 라벨 행 + 악보 행] + [쪽번호 문단(- n -)]
+  //      - 악보 1곡 = 표 본문 셀 안의 **독립된 <hp:pic>** + BinData/imageN.jpeg(또는 .png)
+  //        → 받는 사람이 한컴오피스(한글)에서 곡 이미지를 하나씩 클릭해 삭제·교체·크기 조절 가능.
+  //          (페이지 전체를 한 장의 그림으로 합치지 않는다.)
+  //      - 빈 칸도 빈 문단이 있는 빈 셀(테두리만) → 받는 사람이 그 자리에 바로 그림을 넣을 수 있다.
+  // ═══════════════════════════════════════════════════════════════════════
+  window.__psv70Hwpx = (function () {
+    'use strict';
+
+    // ── 쪽·표 크기 (HWPUNIT: 1mm = 283.4646) ─────────────────────────────
+    var PAGE_W = 84189, PAGE_H = 59528;          // A4 가로 297 × 210 mm
+    var TBL_W = 79056;                            // 표 폭 (좌우 약 4.5mm 여백 → 가운데 정렬)
+    var ROW_LABEL_H = 1473;                       // 라벨 행 높이 (약 5.2mm)
+    var ROW_BODY_H = 49015;                       // 악보 행 높이 (약 172.9mm)
+    var CELL_LABEL_LR = 283, CELL_LABEL_TB = 110; // 라벨 셀 여백 (1mm / 0.39mm)
+    var CELL_BODY = 142;                          // 악보 셀 여백 (0.5mm)
+    var TOP_GAP = 2400;                           // 쪽 맨 위 ~ 제목 줄까지 (빈 문단 높이: 10pt × 240%)
+    var TITLE_GAP = 300;                          // 제목 줄 ~ 표 위 (빈 문단 높이: 10pt × 30%)
+    var FOOT_GAP = 540;                           // 표 아래 ~ 쪽번호 줄까지 (빈 문단 높이: 10pt × 54%)
+
+    // ── 템플릿에서 그대로 가져온 고정 조각 (버전·설정·컨테이너) ────────────
+    var TPL_MIMETYPE = 'application/hwp+zip';
+    var TPL_VERSION_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="0" buildNumber="1" os="1" xmlVersion="1.5" application="Hancom Office Hangul" appVersion="11, 0, 0, 3524 WIN32LEWindows_8"/>';
+    var TPL_SETTINGS_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"><ha:CaretPosition listIDRef="0" paraIDRef="0" pos="0"/></ha:HWPApplicationSetting>';
+    var TPL_CONTAINER_RDF = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about=""><ns0:hasPart xmlns:ns0="http://www.hancom.co.kr/hwpml/2016/meta/pkg#" rdf:resource="Contents/header.xml"/></rdf:Description><rdf:Description rdf:about="Contents/header.xml"><rdf:type rdf:resource="http://www.hancom.co.kr/hwpml/2016/meta/pkg#HeaderFile"/></rdf:Description><rdf:Description rdf:about=""><ns0:hasPart xmlns:ns0="http://www.hancom.co.kr/hwpml/2016/meta/pkg#" rdf:resource="Contents/section0.xml"/></rdf:Description><rdf:Description rdf:about="Contents/section0.xml"><rdf:type rdf:resource="http://www.hancom.co.kr/hwpml/2016/meta/pkg#SectionFile"/></rdf:Description><rdf:Description rdf:about=""><rdf:type rdf:resource="http://www.hancom.co.kr/hwpml/2016/meta/pkg#Document"/></rdf:Description></rdf:RDF>';
+    var TPL_CONTAINER_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf"><ocf:rootfiles><ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/><ocf:rootfile full-path="Preview/PrvText.txt" media-type="text/plain"/><ocf:rootfile full-path="META-INF/container.rdf" media-type="application/rdf+xml"/></ocf:rootfiles></ocf:container>';
+    var TPL_MANIFEST_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><odf:manifest xmlns:odf="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>';
+    // 1×1 투명 PNG (템플릿 Preview/PrvImage.png 와 같은 68바이트)
+    var TPL_PRV_PNG_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+
+    var NS_HEAD = 'xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hp10="http://www.hancom.co.kr/hwpml/2016/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" xmlns:hhs="http://www.hancom.co.kr/hwpml/2011/history" xmlns:hm="http://www.hancom.co.kr/hwpml/2011/master-page" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf/" xmlns:ooxmlchart="http://www.hancom.co.kr/hwpml/2016/ooxmlchart" xmlns:hwpunitchar="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"';
+    var NS_SEC = NS_HEAD;
+    var NS_HH = NS_HEAD;
+
+    // ── 유틸 ────────────────────────────────────────────────────────────
+    function xmlEsc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+    function b64ToBytes(b64) {
+      var bin = atob(b64), n = bin.length, out = new Uint8Array(n);
+      for (var i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function strToBytes(s) {
+      if (window.TextEncoder) return new TextEncoder().encode(s);
+      var u = unescape(encodeURIComponent(s)), out = new Uint8Array(u.length);
+      for (var i = 0; i < u.length; i++) out[i] = u.charCodeAt(i);
+      return out;
+    }
+
+    // ── CRC32 (ZIP) ─────────────────────────────────────────────────────
+    var CRC_TABLE = (function () {
+      var t = new Uint32Array(256), c, n, k;
+      for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+      return t;
+    })();
+    function crc32(u8) {
+      var c = 0xFFFFFFFF;
+      for (var i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    // ── ZIP writer (store 방식 · method 0) ───────────────────────────────
+    // DOS 시각은 고정(2027-01-02 00:00) → 같은 입력이면 언제나 같은 바이트가 나온다.
+    var DOS_TIME = ((0 << 11) | (0 << 5) | (0 >> 1)) & 0xFFFF;
+    var DOS_DATE = (((2027 - 1980) << 9) | (1 << 5) | 2) & 0xFFFF;
+    function zipStore(entries) {
+      var parts = [], central = [], offset = 0, i;
+      function u16(v) { return [v & 0xFF, (v >>> 8) & 0xFF]; }
+      function u32(v) { return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+      for (i = 0; i < entries.length; i++) {
+        var e = entries[i], name = strToBytes(e.name), data = e.data, crc = crc32(data);
+        var lh = [].concat([0x50, 0x4B, 0x03, 0x04], u16(20), u16(0x0800), u16(0), u16(DOS_TIME), u16(DOS_DATE),
+          u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+        parts.push(new Uint8Array(lh), name, data);
+        var cd = [].concat([0x50, 0x4B, 0x01, 0x02], u16(20), u16(20), u16(0x0800), u16(0), u16(DOS_TIME), u16(DOS_DATE),
+          u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset));
+        central.push(new Uint8Array(cd), name);
+        offset += lh.length + name.length + data.length;
+      }
+      var cdSize = 0;
+      for (i = 0; i < central.length; i++) cdSize += central[i].length;
+      var end = new Uint8Array([].concat([0x50, 0x4B, 0x05, 0x06], u16(0), u16(0), u16(entries.length), u16(entries.length),
+        u32(cdSize), u32(offset), u16(0)));
+      var total = offset + cdSize + end.length, out = new Uint8Array(total), p = 0;
+      for (i = 0; i < parts.length; i++) { out.set(parts[i], p); p += parts[i].length; }
+      for (i = 0; i < central.length; i++) { out.set(central[i], p); p += central[i].length; }
+      out.set(end, p);
+      return out;
+    }
+
+    // ── header.xml (charPr · paraPr · borderFill) ────────────────────────
+    //  charPr 0 = 10pt 보통(기본) · 1 = 18pt 보통(제목) · 2 = 12pt 보통(라벨) · 3 = 10pt 보통(쪽번호)
+    //  paraPr 0 = 본문 기본 · 1 = 제목(가운데·앞 여백) · 2 = 표 문단(가운데) · 3 = 라벨 셀(왼쪽)
+    //         4 = 악보 셀(가운데) · 5 = 쪽번호(가운데·앞 여백) · 6 = 빈 셀(왼쪽)
+    function paraPrXml(id, align, spacing) {
+      return '<hh:paraPr id="' + id + '" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="1" suppressLineNumbers="0" checked="0">'
+        + '<hh:align horizontal="' + align + '" vertical="BASELINE"/>'
+        + '<hh:heading type="NONE" idRef="0" level="0"/>'
+        + '<hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="KEEP_WORD" widowOrphan="0" keepWithNext="0" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>'
+        + '<hh:autoSpacing eAsianEng="0" eAsianNum="0"/>'
+        + '<hp:switch><hp:case hp:required-namespace="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar">'
+        + '<hh:margin><hc:intent value="0" unit="HWPUNIT"/><hc:left value="0" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/><hc:prev value="0" unit="HWPUNIT"/><hc:next value="0" unit="HWPUNIT"/></hh:margin>'
+        + '<hh:lineSpacing type="PERCENT" value="' + spacing + '" unit="HWPUNIT"/></hp:case>'
+        + '<hp:default><hh:margin><hc:intent value="0" unit="HWPUNIT"/><hc:left value="0" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/><hc:prev value="0" unit="HWPUNIT"/><hc:next value="0" unit="HWPUNIT"/></hh:margin>'
+        + '<hh:lineSpacing type="PERCENT" value="' + spacing + '" unit="HWPUNIT"/></hp:default></hp:switch>'
+        + '<hh:border borderFillIDRef="1" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" connect="0" ignoreMargin="0"/></hh:paraPr>';
+    }
+    function charPrXml(id, height) {
+      return '<hh:charPr id="' + id + '" height="' + height + '" textColor="#000000" shadeColor="none" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="1">'
+        + '<hh:fontRef hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>'
+        + '<hh:ratio hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>'
+        + '<hh:spacing hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>'
+        + '<hh:relSz hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>'
+        + '<hh:offset hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>'
+        + '<hh:underline type="NONE" shape="SOLID" color="#000000"/><hh:strikeout shape="NONE" color="#000000"/>'
+        + '<hh:outline type="NONE"/><hh:shadow type="NONE" color="#000000" offsetX="0" offsetY="0"/></hh:charPr>';
+    }
+    function borderFillXml(id, type, widthMm) {
+      return '<hh:borderFill id="' + id + '" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">'
+        + '<hh:slash type="NONE" Crooked="0" isCounter="0"/><hh:backSlash type="NONE" Crooked="0" isCounter="0"/>'
+        + '<hh:leftBorder type="' + type + '" width="' + widthMm + ' mm" color="#000000"/>'
+        + '<hh:rightBorder type="' + type + '" width="' + widthMm + ' mm" color="#000000"/>'
+        + '<hh:topBorder type="' + type + '" width="' + widthMm + ' mm" color="#000000"/>'
+        + '<hh:bottomBorder type="' + type + '" width="' + widthMm + ' mm" color="#000000"/></hh:borderFill>';
+    }
+    function buildHeaderXml() {
+      var fonts = '';
+      ['HANGUL', 'LATIN', 'HANJA', 'JAPANESE', 'OTHER', 'SYMBOL', 'USER'].forEach(function (lang) {
+        fonts += '<hh:fontface lang="' + lang + '" fontCnt="1"><hh:font id="0" face="함초롬바탕" type="TTF" isEmbedded="0"/></hh:fontface>';
+      });
+      return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<hh:head ' + NS_HH + ' version="1.2" secCnt="1">'
+        + '<hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/>'
+        + '<hh:refList>'
+        + '<hh:fontfaces itemCnt="7">' + fonts + '</hh:fontfaces>'
+        + '<hh:borderFills itemCnt="3">'
+        + borderFillXml(1, 'NONE', '0.1') +      // 쪽 테두리·문단 테두리 없음
+        + borderFillXml(2, 'SOLID', '0.12')     // 표 실선
+        + '<hh:borderFill id="3" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0"><hh:slash type="NONE" Crooked="0" isCounter="0"/><hh:backSlash type="NONE" Crooked="0" isCounter="0"/><hh:leftBorder type="SOLID" width="0.12 mm" color="#000000"/><hh:rightBorder type="SOLID" width="0.12 mm" color="#000000"/><hh:topBorder type="SOLID" width="0.12 mm" color="#000000"/><hh:bottomBorder type="SOLID" width="0.12 mm" color="#000000"/></hh:borderFill>'
+        + '</hh:borderFills>'
+        + '<hh:charProperties itemCnt="4">' + charPrXml(0, 1000) + charPrXml(1, 1800) + charPrXml(2, 1200) + charPrXml(3, 1000) + '</hh:charProperties>'
+        + '<hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties>'
+        + '<hh:paraProperties itemCnt="10">'
+        + paraPrXml(0, 'JUSTIFY', 100)
+        + paraPrXml(1, 'CENTER', 100)
+        + paraPrXml(2, 'CENTER', 100)
+        + paraPrXml(3, 'LEFT', 100)
+        + paraPrXml(4, 'CENTER', 100)
+        + paraPrXml(5, 'CENTER', 100)
+        + paraPrXml(6, 'LEFT', 100)
+        + paraPrXml(7, 'JUSTIFY', 240)     // 쪽 위 빈 문단: 10pt × 240% = 2400
+        + paraPrXml(8, 'JUSTIFY', 54)      // 표 아래 빈 문단: 10pt × 54% = 540
+        + paraPrXml(9, 'JUSTIFY', 30)      // 제목 아래 빈 문단: 10pt × 30% = 300
+        + '</hh:paraProperties>'
+        + '<hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal" paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles>'
+        + '</hh:refList>'
+        + '<hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/></hh:compatibleDocument>'
+        + '<hh:docOption><hh:linkinfo path="" pageInherit="0" footnoteInherit="0"/></hh:docOption>'
+        + '<hh:trackchageConfig flags="56"/></hh:head>';
+    }
+
+    // ── content.hpf ─────────────────────────────────────────────────────
+    function buildContentHpf(title, images) {
+      var items = '<opf:item id="header" href="Contents/header.xml" media-type="application/xml"/>'
+        + '<opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/>'
+        + '<opf:item id="settings" href="settings.xml" media-type="application/xml"/>';
+      images.forEach(function (im) {
+        items += '<opf:item id="' + im.id + '" href="' + im.href + '" media-type="' + im.mime + '" isEmbeded="1"/>';
+      });
+      return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<opf:package ' + NS_HEAD + ' version="" unique-identifier="" id="">'
+        + '<opf:metadata><opf:title>' + xmlEsc(title) + '</opf:title><opf:language>ko</opf:language>'
+        + '<opf:meta name="creator" content="text">물댐 찬양 v7.0</opf:meta>'
+        + '<opf:meta name="CreatedDate" content="text"/><opf:meta name="ModifiedDate" content="text"/></opf:metadata>'
+        + '<opf:manifest>' + items + '</opf:manifest>'
+        + '<opf:spine><opf:itemref idref="header" linear="yes"/><opf:itemref idref="section0" linear="yes"/></opf:spine>'
+        + '</opf:package>';
+    }
+
+    // ── secPr: A4 가로 · 쪽 여백 0 (템플릿과 같은 값) ────────────────────
+    var SEC_PR = '<hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="0" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0">'
+      + '<hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/>'
+      + '<hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/>'
+      + '<hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/>'
+      + '<hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/>'
+      + '<hp:pagePr landscape="WIDELY" width="' + PAGE_W + '" height="' + PAGE_H + '" gutterType="LEFT_ONLY">'
+      + '<hp:margin header="0" footer="0" gutter="0" left="0" right="0" top="0" bottom="0"/></hp:pagePr>'
+      + '<hp:footNotePr><hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/><hp:noteLine length="0" type="NONE" width="0.1 mm" color="#000000"/><hp:noteSpacing betweenNotes="0" belowLine="0" aboveLine="0"/><hp:numbering type="CONTINUOUS" newNum="0"/><hp:placement place="EACH_COLUMN" beneathText="0"/></hp:footNotePr>'
+      + '<hp:endNotePr><hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/><hp:noteLine length="0" type="NONE" width="0.1 mm" color="#000000"/><hp:noteSpacing betweenNotes="0" belowLine="0" aboveLine="0"/><hp:numbering type="CONTINUOUS" newNum="0"/><hp:placement place="END_OF_DOCUMENT" beneathText="0"/></hp:endNotePr>'
+      + '<hp:pageBorderFill type="BOTH" borderFillIDRef="1" textBorder="CONTENT" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>'
+      + '</hp:secPr>';
+
+    // ── 악보 셀 안의 독립 그림 (한글에서 클릭 → 삭제·교체·크기조절) ───────
+    function picXml(picId, instId, im, box) {
+      var w = box.w, h = box.h;
+      var dimW = Math.round(im.w * 75), dimH = Math.round(im.h * 75);   // 원본 픽셀 × 75 (96dpi 기준 HWPUNIT)
+      var comment = im.caption ? String(im.caption) : '';
+      return '<hp:pic id="' + picId + '" zOrder="0" numberingType="NONE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" href="" groupLevel="0" instid="' + instId + '" reverse="0">'
+        + '<hp:offset x="0" y="0"/>'
+        + '<hp:orgSz width="' + w + '" height="' + h + '"/>'
+        + '<hp:curSz width="' + w + '" height="' + h + '"/>'
+        + '<hp:flip horizontal="0" vertical="0"/>'
+        + '<hp:rotationInfo angle="0" centerX="0" centerY="0" rotateimage="0"/>'
+        + '<hp:renderingInfo><hc:transMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:scaMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:rotMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/></hp:renderingInfo>'
+        + '<hp:imgRect><hc:pt0 x="0" y="0"/><hc:pt1 x="' + w + '" y="0"/><hc:pt2 x="' + w + '" y="' + h + '"/><hc:pt3 x="0" y="' + h + '"/></hp:imgRect>'
+        + '<hp:imgClip left="0" right="' + dimW + '" top="0" bottom="' + dimH + '"/>'
+        + '<hp:inMargin left="0" right="0" top="0" bottom="0"/>'
+        + '<hp:imgDim dimwidth="' + dimW + '" dimheight="' + dimH + '"/>'
+        + '<hc:img binaryItemIDRef="' + im.id + '" bright="0" contrast="0" effect="REAL_PIC" alpha="0"/>'
+        + '<hp:effects></hp:effects>'
+        + '<hp:sz width="' + w + '" widthRelTo="ABSOLUTE" height="' + h + '" heightRelTo="ABSOLUTE" protect="0"/>'
+        + '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="0" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="CENTER" vertOffset="0" horzOffset="0"/>'
+        + '<hp:outMargin left="0" right="0" top="0" bottom="0"/>'
+        + '<hp:shapeComment>' + xmlEsc(comment) + '</hp:shapeComment>'
+        + '</hp:pic>';
+    }
+
+    // ── 셀 하나 (라벨 행 / 악보 행 공통) ─────────────────────────────────
+    function cellXml(opt) {
+      // opt: {col,row,width,height,paraPr,charPr,text,inner,vertAlign,ml,mr,mt,mb}
+      return '<hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="2">'
+        + '<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="' + opt.vertAlign + '" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">'
+        + '<hp:p id="' + opt.pid + '" paraPrIDRef="' + opt.paraPr + '" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+        + '<hp:run charPrIDRef="' + opt.charPr + '">' + opt.inner + '</hp:run></hp:p>'
+        + '</hp:subList>'
+        + '<hp:cellAddr colAddr="' + opt.col + '" rowAddr="' + opt.row + '"/>'
+        + '<hp:cellSpan colSpan="1" rowSpan="1"/>'
+        + '<hp:cellSz width="' + opt.width + '" height="' + opt.height + '"/>'
+        + '<hp:cellMargin left="' + opt.ml + '" right="' + opt.mr + '" top="' + opt.mt + '" bottom="' + opt.mb + '"/>'
+        + '</hp:tc>';
+    }
+
+    // ── 그림 맞춤: 비율 유지(object-fit: contain) ────────────────────────
+    function fitBox(pxW, pxH, innerW, innerH) {
+      var s = Math.min(innerW / pxW, innerH / pxH);
+      var w = Math.max(1, Math.min(innerW, Math.round(pxW * s)));
+      var h = Math.max(1, Math.min(innerH, Math.round(pxH * s)));
+      return { w: w, h: h };
+    }
+
+    // ── 본문 생성 ───────────────────────────────────────────────────────
+    // spec = { title, pages: [ { cols: 1|2|3, slots: [ { label, image: null | {key,mime,bytes,w,h,caption} } ] } ] }
+    function buildHwpx(spec) {
+      var title = String(spec.title == null ? '' : spec.title).replace(/\s+/g, ' ').trim();
+      var pages = (spec.pages || []).filter(function (p) { return p && p.cols >= 1; });
+      if (!pages.length) throw new Error('쪽이 없습니다');
+
+      // 그림 등록 (같은 곡은 한 번만 담는다)
+      var images = [], byKey = {};
+      function regImage(im) {
+        if (!im || !im.bytes || !im.bytes.length) return null;
+        var key = im.key || ('k' + images.length);
+        if (byKey[key]) return byKey[key];
+        var isPng = /png/i.test(im.mime || '');
+        var rec = {
+          id: 'image' + (images.length + 1),
+          href: 'BinData/image' + (images.length + 1) + (isPng ? '.png' : '.jpeg'),
+          mime: isPng ? 'image/png' : 'image/jpeg',
+          bytes: im.bytes, w: im.w, h: im.h,
+          caption: im.caption || ''
+        };
+        images.push(rec); byKey[key] = rec;
+        return rec;
+      }
+
+      var pid = 0, picId = 1, instId = 101, tblId = 1;
+      var body = '';
+
+      pages.forEach(function (pg, pi) {
+        var cols = Math.max(1, Math.min(3, pg.cols | 0));
+        var colW = Math.floor(TBL_W / cols), rem = TBL_W - colW * cols;
+        var rowHeights = [];   // 셀 높이(마지막 열에 나머지 몫)
+        var i, c;
+
+        // 0) 쪽 맨 위 빈 문단 — 높이 = 10pt × 240% = 2400 (윗여백 대신 문단 높이로 자리를 만든다: 렌더러마다 다른 '문단 앞 여백'에 기대지 않는다)
+        //    첫 쪽은 이 문단이 secPr 를 안고, 2쪽부터는 이 문단이 pageBreak=1 로 새 쪽을 연다.
+        body += '<hp:p id="' + pid++ + '" paraPrIDRef="7" styleIDRef="0" pageBreak="' + (pi === 0 ? '0' : '1') + '" columnBreak="0" merged="0">'
+          + '<hp:run charPrIDRef="0">'
+          + (pi === 0 ? SEC_PR + '<hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl>' : '')
+          + (pi === 0 ? '<hp:t></hp:t>' : '')
+          + '</hp:run></hp:p>';
+
+        // 1) 제목 문단 (18pt 가운데)
+        body += '<hp:p id="' + pid++ + '" paraPrIDRef="1" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+          + '<hp:run charPrIDRef="1">'
+          + (title ? '<hp:t>' + xmlEsc(title) + '</hp:t>' : '<hp:t></hp:t>')
+          + '</hp:run></hp:p>';
+
+        // 1-b) 제목 줄과 표 사이 빈 문단 (10pt × 30% = 300) — 제목 글자 아래 꼬리가 표 선에 닿지 않게
+        body += '<hp:p id="' + pid++ + '" paraPrIDRef="9" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+          + '<hp:run charPrIDRef="0"><hp:t></hp:t></hp:run></hp:p>';
+
+        // 2) 표 (2행 × cols열)
+        var rows = '<hp:tr>';
+        for (c = 0; c < cols; c++) {
+          var label = (pg.slots && pg.slots[c] && pg.slots[c].label != null) ? String(pg.slots[c].label) : '';
+          rows += cellXml({
+            col: c, row: 0, width: colW + (c === cols - 1 ? rem : 0), height: ROW_LABEL_H,
+            paraPr: 3, charPr: 2, vertAlign: 'TOP',
+            inner: label ? '<hp:t>' + xmlEsc(label) + '</hp:t>' : '<hp:t></hp:t>',
+            ml: CELL_LABEL_LR, mr: CELL_LABEL_LR, mt: CELL_LABEL_TB, mb: CELL_LABEL_TB,
+            pid: pid++
+          });
+        }
+        rows += '</hp:tr><hp:tr>';
+        for (c = 0; c < cols; c++) {
+          var slot = (pg.slots && pg.slots[c]) || {};
+          var im = regImage(slot.image);
+          var inner;
+          if (im) {
+            var innerW = colW + (c === cols - 1 ? rem : 0) - 2 * CELL_BODY;
+            var innerH = ROW_BODY_H - 2 * CELL_BODY;
+            var box = fitBox(im.w, im.h, innerW, innerH);
+            inner = picXml(picId++, instId++, im, box);
+          } else {
+            inner = '<hp:t></hp:t>';
+          }
+          rows += cellXml({
+            col: c, row: 1, width: colW + (c === cols - 1 ? rem : 0), height: ROW_BODY_H,
+            paraPr: im ? 4 : 6, charPr: 0, vertAlign: 'CENTER', inner: inner,
+            ml: CELL_BODY, mr: CELL_BODY, mt: CELL_BODY, mb: CELL_BODY,
+            pid: pid++
+          });
+        }
+        rows += '</hp:tr>';
+
+        body += '<hp:p id="' + pid++ + '" paraPrIDRef="2" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+          + '<hp:run charPrIDRef="0">'
+          + '<hp:tbl id="' + (tblId++) + '" zOrder="0" numberingType="NONE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="2" colCnt="' + cols + '" cellSpacing="0" borderFillIDRef="2" noAdjust="0">'
+          + '<hp:sz width="' + TBL_W + '" widthRelTo="ABSOLUTE" height="' + (ROW_LABEL_H + ROW_BODY_H) + '" heightRelTo="ABSOLUTE" protect="0"/>'
+          + '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="0" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
+          + '<hp:outMargin left="0" right="0" top="0" bottom="0"/>'
+          + '<hp:inMargin left="0" right="0" top="0" bottom="0"/>'
+          + rows
+          + '</hp:tbl></hp:run></hp:p>';
+
+        // 3) 표 아래 빈 문단 — 높이 = 10pt × 54% = 540
+        body += '<hp:p id="' + pid++ + '" paraPrIDRef="8" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+          + '<hp:run charPrIDRef="0"><hp:t></hp:t></hp:run></hp:p>';
+
+        // 4) 쪽번호 문단 (한글에서 글자로 편집 가능)
+        body += '<hp:p id="' + pid++ + '" paraPrIDRef="5" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+          + '<hp:run charPrIDRef="3"><hp:t>- ' + (pi + 1) + ' -</hp:t></hp:run></hp:p>';
+      });
+
+      var section = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><hs:sec ' + NS_SEC + '>' + body + '</hs:sec>';
+
+      // ── ZIP 엔트리 (템플릿과 같은 순서 · mimetype 첫 엔트리 무압축) ────
+      var entries = [
+        { name: 'mimetype', data: strToBytes(TPL_MIMETYPE) },
+        { name: 'version.xml', data: strToBytes(TPL_VERSION_XML) },
+        { name: 'Contents/header.xml', data: strToBytes(buildHeaderXml()) },
+        { name: 'Contents/section0.xml', data: strToBytes(section) },
+        { name: 'Preview/PrvText.txt', data: strToBytes((title || '') + '\n\n') },
+        { name: 'Preview/PrvImage.png', data: b64ToBytes(TPL_PRV_PNG_B64) },
+        { name: 'settings.xml', data: strToBytes(TPL_SETTINGS_XML) },
+        { name: 'META-INF/container.rdf', data: strToBytes(TPL_CONTAINER_RDF) },
+        { name: 'Contents/content.hpf', data: strToBytes(buildContentHpf(title, images)) },
+        { name: 'META-INF/container.xml', data: strToBytes(TPL_CONTAINER_XML) },
+        { name: 'META-INF/manifest.xml', data: strToBytes(TPL_MANIFEST_XML) }
+      ];
+      images.forEach(function (im) { entries.push({ name: im.href, data: im.bytes }); });
+
+      return {
+        bytes: zipStore(entries),
+        pageCount: pages.length,
+        imageCount: images.length,
+        title: title
+      };
+    }
+
+    // ── 파일명: 제목 기반 안전 이름 (예: 2027.01.03._주일_낮_예배_찬양.hwpx) ──
+    function safeFileName(title) {
+      var t = String(title == null ? '' : title).normalize ? String(title).normalize('NFC') : String(title || '');
+      t = t.replace(/[\\/:*?"<>|\r\n\t]+/g, ' ').trim().replace(/\s+/g, '_');
+      t = t.replace(/_+/g, '_').replace(/^_+|_+$/g, '').replace(/\.+$/g, '');
+      if (!t) t = '물댐_찬양_콘티지';
+      if (t.length > 80) t = t.slice(0, 80).replace(/_+$/g, '');
+      return t + '.hwpx';
+    }
+
+    // ── DataURL → 바이트 · 픽셀 크기 ────────────────────────────────────
+    function dataUrlToImage(dataUrl, key, caption) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var m = /^data:([^;,]+)?(;base64)?,/.exec(dataUrl || '');
+          if (!m) return reject(new Error('이미지 형식이 아니에요'));
+          var mime = (m[1] || 'image/jpeg').toLowerCase();
+          var isB64 = !!m[2];
+          var bytes;
+          if (isB64) bytes = b64ToBytes(dataUrl.slice(m[0].length));
+          else bytes = strToBytes(decodeURIComponent(dataUrl.slice(m[0].length)));
+          var img = new Image();
+          img.onload = function () {
+            resolve({ key: key, mime: mime, bytes: bytes, w: img.naturalWidth || img.width, h: img.naturalHeight || img.height, caption: caption || '' });
+          };
+          img.onerror = function () { reject(new Error('이미지를 읽지 못했어요')); };
+          img.src = dataUrl;
+        } catch (e) { reject(e); }
+      });
+    }
+
+    return {
+      buildHwpx: buildHwpx, safeFileName: safeFileName, dataUrlToImage: dataUrlToImage,
+      fitBox: fitBox, crc32: crc32, zipStore: zipStore, xmlEsc: xmlEsc,
+      GEO: { PAGE_W: PAGE_W, PAGE_H: PAGE_H, TBL_W: TBL_W, ROW_LABEL_H: ROW_LABEL_H, ROW_BODY_H: ROW_BODY_H, CELL_BODY: CELL_BODY, TOP_GAP: TOP_GAP, FOOT_GAP: FOOT_GAP, TITLE_GAP: TITLE_GAP, CELL_LABEL_TB: CELL_LABEL_TB }
+    };
+  })();
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // v7.0 — A4 한글(.hwpx) 콘티지 편집기 UI
+  //  · 묶음 찬양(이어부르기) 모달과 예배 모드 시작 화면의 [📄 A4 한글(.hwpx) 콘티지] 버튼으로 열린다.
+  //  · 한 쪽(A4 가로)에 1·2·3곡을 골라 배치 · 라벨 입력 · 곡 교체/삭제/순서 이동 · 빈 칸 허용
+  //  · 실시간 A4 미리보기 · [📥 한글(.hwpx) 저장] · [💬 카톡 공유]
+  //  · 모든 계산·파일 생성은 이 기기 안에서만 (서버·외부 라이브러리 0)
+  // ══════════════════════════════════════════════════════════════════════════
+  var HX_LABEL_PRESETS = ['찬양_1)', '찬양_2)', '찬양_3)', '교제(축복송)', '설교 전 찬양_1)', '설교 전 찬양_2)', '설교 전 찬양_3)', '설교 후 찬양', '새가족 환영', '축도 후 찬양'];
+  var HX_QUICK_COLS = [3, 2, 1];
+  var hxState = null;         // { origin, title, pages:[{cols, slots:[{label,songId}x3]}], songs, byId, imgs }
+  var hxBuild = { bytes: null, fileName: '', gen: -1 };
+  var hxGen = 0;
+  var hxPreTimer = null;
+  var hxLastTitle = { medley: '', worship: '' };
+  var hxBusy = false;
+
+  function hxPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function hxTodayPrefix() { var d = new Date(); return d.getFullYear() + '.' + hxPad2(d.getMonth() + 1) + '.' + hxPad2(d.getDate()) + '.'; }
+  function hxEligibleSongs() { return getAllSongs().filter(function (s) { return !!(s && s.id && rasterData(s.sheetUrl)); }); }
+  function hxEmptySlot() { return { label: '', songId: '' }; }
+  function hxMakePage(cols) { return { cols: cols, slots: [hxEmptySlot(), hxEmptySlot(), hxEmptySlot()] }; }
+
+  // 오늘 날짜 + 묶음/예배 이름
+  function hxDefaultTitle(origin) {
+    var d = hxTodayPrefix();
+    if (origin === 'medley') {
+      try { var m = currentMedley(loadMedleyStore()); if (m && m.title) return d + ' ' + m.title; } catch (e) {}
+      return d + ' 묶음 찬양';
+    }
+    return d + ' 주일 예배';
+  }
+
+  function hxSongCount() {
+    var n = 0;
+    if (!hxState) return 0;
+    hxState.pages.forEach(function (pg) { for (var c = 0; c < pg.cols; c++) { if (pg.slots[c] && pg.slots[c].songId) n++; } });
+    return n;
+  }
+  // 이 칸에 곡을 처음 넣을 때 자동으로 붙는 라벨 (찬양_1), 찬양_2) …)
+  function hxAutoLabel(pi, si) {
+    var n = 0;
+    for (var i = 0; i < hxState.pages.length; i++) {
+      var pg = hxState.pages[i];
+      for (var c = 0; c < pg.cols; c++) {
+        if (i === pi && c === si) return '찬양_' + (n + 1) + ')';
+        if (pg.slots[c] && pg.slots[c].songId) n++;
+      }
+    }
+    return '찬양_1)';
+  }
+
+  // ── 상태 변경 ───────────────────────────────────────────────────────────
+  function hxApplyQuick(n) {
+    n = Math.max(1, Math.min(3, n | 0));
+    var items = [];
+    hxState.pages.forEach(function (pg) {
+      for (var c = 0; c < pg.cols; c++) { var s = pg.slots[c]; if (s && s.songId) items.push({ songId: s.songId, label: s.label || '' }); }
+    });
+    var pages = [];
+    for (var i = 0; i < items.length; i += n) {
+      var page = hxMakePage(n);
+      for (var c = 0; c < n; c++) {
+        var it = items[i + c];
+        if (it) page.slots[c] = { songId: it.songId, label: it.label || ('찬양_' + (i + c + 1) + ')') };
+      }
+      pages.push(page);
+    }
+    if (!pages.length) pages.push(hxMakePage(n));
+    hxState.pages = pages;
+    hxInvalidate();
+    hxRender();
+  }
+  function hxSetCols(pi, n) {
+    var pg = hxState.pages[pi]; if (!pg) return;
+    n = Math.max(1, Math.min(3, n | 0));
+    if (pg.cols === n) return;
+    if (n < pg.cols) {
+      // 줄이면 숨겨질 열에 곡이 있는지 먼저 본다 — 곡을 잃지 않게 막고 알려 준다
+      for (var c = n; c < pg.cols; c++) {
+        if (pg.slots[c] && pg.slots[c].songId) { showToast((c + 1) + '열에 곡이 있어요 · ← → 로 그 곡을 옮기거나 ✕ 로 비운 뒤 열 수를 줄여 주세요', 3600); return; }
+      }
+    }
+    pg.cols = n;
+    hxInvalidate();
+    hxRender();
+  }
+  function hxAddPage() {
+    var last = hxState.pages[hxState.pages.length - 1];
+    hxState.pages.push(hxMakePage(last ? last.cols : 3));
+    hxInvalidate();
+    hxRender();
+    var body = document.getElementById('hxBody');
+    if (body) body.scrollTop = body.scrollHeight;
+  }
+  function hxDelPage(pi) {
+    if (hxState.pages.length <= 1) return;
+    hxState.pages.splice(pi, 1);
+    hxInvalidate();
+    hxRender();
+  }
+  function hxMovePage(pi, d) {
+    var j = pi + d;
+    if (j < 0 || j >= hxState.pages.length) return;
+    var t = hxState.pages[pi]; hxState.pages[pi] = hxState.pages[j]; hxState.pages[j] = t;
+    hxInvalidate();
+    hxRender();
+  }
+  // ← → : 한 쪽 안에서 이웃 열과 맞바꾸고, 첫 열의 ← / 마지막 열의 → 는 앞·뒤 쪽의 끝 열과 맞바꾼다(쪽을 넘어 순서 이동)
+  function hxStepSlot(pi, si, d) {
+    var pages = hxState.pages, pg = pages[pi]; if (!pg) return;
+    var j = si + d, qi = pi, qj = j;
+    if (j < 0 || j >= pg.cols) {
+      qi = pi + (d < 0 ? -1 : 1);
+      if (qi < 0 || qi >= pages.length) return;
+      qj = d < 0 ? pages[qi].cols - 1 : 0;
+    }
+    var a = pg, b = pages[qi], t = a.slots[si];
+    a.slots[si] = b.slots[qj]; b.slots[qj] = t;
+    hxInvalidate();
+    hxRender();
+  }
+  function hxClearSlot(pi, si) {
+    var pg = hxState.pages[pi]; if (!pg || !pg.slots[si]) return;
+    pg.slots[si].songId = '';
+    hxInvalidate();
+    hxRender();
+  }
+  function hxSetSong(pi, si, songId) {
+    var pg = hxState.pages[pi]; if (!pg || !pg.slots[si]) return;
+    var s = pg.slots[si];
+    if (songId && !hxState.byId[songId]) songId = '';
+    s.songId = songId;
+    if (songId && !String(s.label || '').trim()) s.label = hxAutoLabel(pi, si);
+    hxInvalidate();
+    hxRender();
+  }
+  function hxSetLabel(pi, si, label) {
+    var pg = hxState.pages[pi]; if (!pg || !pg.slots[si]) return;
+    pg.slots[si].label = String(label || '').slice(0, 24);
+    hxInvalidate();
+    var inp = document.querySelector('#hxBody .hx-page[data-pi="' + pi + '"] .hx-slot[data-si="' + si + '"] .hx-lab');
+    if (inp && inp.value !== pg.slots[si].label) inp.value = pg.slots[si].label;
+    hxSyncPreviewLabel(pi, si);
+    hxSyncLabelChips(pi, si);
+  }
+
+  // ── 미리보기 HTML ───────────────────────────────────────────────────────
+  function hxPreviewHtml(pg, pi) {
+    var h = '<div class="hx-pv" data-pv="' + pi + '" role="img" aria-label="' + (pi + 1) + '쪽 A4 가로 미리보기">';
+    h += '<div class="hx-pv-title" data-pv-title>' + escapeHtml(hxState.title || '') + '</div>';
+    h += '<div class="hx-pv-tbl" style="--c:' + pg.cols + '">';
+    for (var c = 0; c < pg.cols; c++) h += '<div class="hx-pv-lab" data-pv-lab="' + c + '">' + escapeHtml((pg.slots[c] && pg.slots[c].label) || '') + '</div>';
+    for (var c2 = 0; c2 < pg.cols; c2++) {
+      var sid = pg.slots[c2] && pg.slots[c2].songId;
+      var sg = sid ? hxState.byId[sid] : null;
+      h += '<div class="hx-pv-cell' + (sg ? '' : ' hx-pv-empty') + '">' + (sg ? '<img alt="" src="' + escapeHtml(sg.sheetUrl) + '">' : '') + '</div>';
+    }
+    h += '</div>';
+    h += '<div class="hx-pv-num">- ' + (pi + 1) + ' -</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function hxSlotHtml(pg, pi, c, nPages) {
+    var s = (pg.slots && pg.slots[c]) || hxEmptySlot();
+    var opts = '<option value="">— 빈 칸 (곡 없음) —</option>';
+    hxState.songs.forEach(function (sg) {
+      opts += '<option value="' + escapeHtml(sg.id) + '"' + (sg.id === s.songId ? ' selected' : '') + '>' + escapeHtml(sg.title) + (sg.key ? ' · ' + escapeHtml(keyLabel(sg.key)) : '') + '</option>';
+    });
+    var chips = '';
+    HX_LABEL_PRESETS.forEach(function (p) {
+      chips += '<button type="button" class="hx-lchip' + (p === s.label ? ' active' : '') + '" data-hx-act="setlabel" data-label="' + escapeHtml(p) + '">' + escapeHtml(p) + '</button>';
+    });
+    return '<div class="hx-slot" data-si="' + c + '">'
+      + '<div class="hx-slot-head"><span class="hx-slot-no">' + (c + 1) + '열</span>'
+      + '<span class="hx-slot-btns">'
+      + '<button type="button" class="hx-icobtn" data-hx-act="left" aria-label="' + (c + 1) + '열을 왼쪽(앞 열 또는 앞 쪽 끝 열)과 바꾸기"' + ((c === 0 && pi === 0) ? ' disabled' : '') + '>←</button>'
+      + '<button type="button" class="hx-icobtn" data-hx-act="right" aria-label="' + (c + 1) + '열을 오른쪽(뒤 열 또는 뒤 쪽 첫 열)과 바꾸기"' + ((c === pg.cols - 1 && pi === nPages - 1) ? ' disabled' : '') + '>→</button>'
+      + '<button type="button" class="hx-icobtn hx-del" data-hx-act="clear" aria-label="' + (c + 1) + '열 비우기 (곡만 빼고 라벨은 남김)"' + (s.songId ? '' : ' disabled') + '>✕</button>'
+      + '</span></div>'
+      + '<input type="text" class="hx-lab" maxlength="24" value="' + escapeHtml(s.label || '') + '" placeholder="라벨 (예: 찬양_1))" aria-label="' + (c + 1) + '열 라벨" autocomplete="off">'
+      + '<div class="hx-lchips">' + chips + '</div>'
+      + '<select class="hx-song" aria-label="' + (c + 1) + '열 곡 고르기">' + opts + '</select>'
+      + '</div>';
+  }
+
+  function hxBodyHtml() {
+    var n = hxState.pages.length;
+    var allCols = hxState.pages.every(function (pg) { return pg.cols === hxState.pages[0].cols; }) ? hxState.pages[0].cols : 0;
+    var h = '<div class="hx-top">'
+      + '<label class="hx-label" for="hxTitleIn">문서 제목 (한글 파일 맨 위 · 쪽마다 가운데에 들어가요)</label>'
+      + '<input type="text" id="hxTitleIn" class="hx-title-in" maxlength="80" autocomplete="off" value="' + escapeHtml(hxState.title) + '" placeholder="예: 2027.01.03. 주일 낮 예배_찬양(1부+2부)">'
+      + '<div class="hx-quick" role="group" aria-label="한 쪽에 몇 곡">'
+      + '<span class="hx-quick-lab">한 쪽에</span>';
+    HX_QUICK_COLS.forEach(function (k) {
+      h += '<button type="button" class="hx-chip' + (allCols === k ? ' active' : '') + '" data-hx-act="quick" data-n="' + k + '" aria-pressed="' + (allCols === k ? 'true' : 'false') + '">' + k + '곡/장</button>';
+    });
+    h += '<span class="hx-quick-hint">누르면 곡 순서대로 다시 나눠요</span></div>'
+      + '<p class="hx-hint">한글(.hwpx) 파일은 한컴오피스(한글)에서 열어 곡 그림을 <b>하나씩 클릭</b>해 삭제·교체·크기 조절할 수 있어요. 빈 칸에는 그 자리를 눌러 그림을 바로 넣을 수 있어요.</p></div>';
+
+    hxState.pages.forEach(function (pg, pi) {
+      h += '<section class="hx-page" data-pi="' + pi + '" aria-label="' + (pi + 1) + '쪽">'
+        + '<div class="hx-page-head">'
+        + '<span class="hx-page-no">' + (pi + 1) + '쪽</span>'
+        + '<div class="hx-seg" role="group" aria-label="' + (pi + 1) + '쪽 열 수">';
+      [1, 2, 3].forEach(function (k) {
+        h += '<button type="button" class="' + (pg.cols === k ? 'active' : '') + '" data-hx-act="cols" data-n="' + k + '" aria-pressed="' + (pg.cols === k ? 'true' : 'false') + '">' + k + '곡</button>';
+      });
+      h += '</div><span class="hx-grow"></span>'
+        + '<button type="button" class="hx-icobtn" data-hx-act="page-up" aria-label="' + (pi + 1) + '쪽을 위로"' + (pi === 0 ? ' disabled' : '') + '>↑</button>'
+        + '<button type="button" class="hx-icobtn" data-hx-act="page-down" aria-label="' + (pi + 1) + '쪽을 아래로"' + (pi === n - 1 ? ' disabled' : '') + '>↓</button>'
+        + '<button type="button" class="hx-icobtn hx-del" data-hx-act="page-del" aria-label="' + (pi + 1) + '쪽 삭제"' + (n <= 1 ? ' disabled' : '') + '>🗑</button>'
+        + '</div>'
+        + '<div class="hx-page-layout">'
+        + hxPreviewHtml(pg, pi)
+        + '<div class="hx-slots">';
+      for (var c = 0; c < pg.cols; c++) h += hxSlotHtml(pg, pi, c, n);
+      h += '</div></div></section>';
+    });
+    h += '<button type="button" class="btn-secondary hx-addpage" data-hx-act="page-add">＋ 쪽 추가 (A4 한 장 더)</button>';
+    return h;
+  }
+
+  function hxRender() {
+    var body = document.getElementById('hxBody');
+    if (!body || !hxState) return;
+    var st = body.scrollTop;
+    body.innerHTML = hxBodyHtml();
+    body.scrollTop = st;
+    hxSyncFoot();
+  }
+
+  function hxSyncPreviewTitle() {
+    var els = document.querySelectorAll('#hxBody [data-pv-title]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = hxState.title || '';
+  }
+  function hxSyncPreviewLabel(pi, si) {
+    var pv = document.querySelector('#hxBody .hx-pv[data-pv="' + pi + '"]');
+    if (!pv) return;
+    var lab = pv.querySelector('[data-pv-lab="' + si + '"]');
+    var pg = hxState.pages[pi]; if (!lab || !pg) return;
+    lab.textContent = (pg.slots[si] && pg.slots[si].label) || '';
+  }
+  function hxSyncLabelChips(pi, si) {
+    var slot = document.querySelector('#hxBody .hx-page[data-pi="' + pi + '"] .hx-slot[data-si="' + si + '"]');
+    if (!slot) return;
+    var pg = hxState.pages[pi]; var v = (pg.slots[si] && pg.slots[si].label) || '';
+    var chips = slot.querySelectorAll('.hx-lchip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('active', chips[i].getAttribute('data-label') === v);
+  }
+  function hxSyncFoot() {
+    var el = document.getElementById('hxFootNote');
+    var sb = document.getElementById('hxSaveBtn'), sh = document.getElementById('hxShareBtn');
+    if (!el || !hxState) return;
+    var songs = hxSongCount();
+    var H = window.__psv70Hwpx;
+    var name = H ? H.safeFileName(hxState.title) : '';
+    if (!songs) el.textContent = '곡을 한 개 이상 넣어 주세요 — 아래 곡 고르기에서 고르면 여기에 파일 이름이 표시돼요.';
+    else el.textContent = hxState.pages.length + '쪽 · 곡 ' + songs + '개 · ' + name;
+    if (sb) sb.disabled = !songs || hxBusy;
+    if (sh) sh.disabled = !songs || hxBusy;
+  }
+
+  // ── 이벤트 ──────────────────────────────────────────────────────────────
+  function hxOnBodyClick(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-hx-act]') : null;
+    if (!btn || btn.disabled) return;
+    var act = btn.getAttribute('data-hx-act');
+    var pageEl = btn.closest('.hx-page'), slotEl = btn.closest('.hx-slot');
+    var pi = pageEl ? parseInt(pageEl.getAttribute('data-pi'), 10) : -1;
+    var si = slotEl ? parseInt(slotEl.getAttribute('data-si'), 10) : -1;
+    if (act === 'quick') hxApplyQuick(parseInt(btn.getAttribute('data-n'), 10));
+    else if (act === 'cols') hxSetCols(pi, parseInt(btn.getAttribute('data-n'), 10));
+    else if (act === 'page-add') hxAddPage();
+    else if (act === 'page-del') hxDelPage(pi);
+    else if (act === 'page-up') hxMovePage(pi, -1);
+    else if (act === 'page-down') hxMovePage(pi, 1);
+    else if (act === 'left') hxStepSlot(pi, si, -1);
+    else if (act === 'right') hxStepSlot(pi, si, 1);
+    else if (act === 'clear') hxClearSlot(pi, si);
+    else if (act === 'setlabel') hxSetLabel(pi, si, btn.getAttribute('data-label') || '');
+  }
+  function hxOnBodyInput(e) {
+    var t = e.target; if (!t || !hxState) return;
+    if (t.id === 'hxTitleIn') {
+      hxState.title = t.value;
+      hxLastTitle[hxState.origin] = t.value;
+      hxSyncPreviewTitle();
+      hxInvalidate();
+      return;
+    }
+    if (t.classList && t.classList.contains('hx-lab')) {
+      var slotEl = t.closest('.hx-slot'), pageEl = t.closest('.hx-page');
+      if (!slotEl || !pageEl) return;
+      var pi = parseInt(pageEl.getAttribute('data-pi'), 10), si = parseInt(slotEl.getAttribute('data-si'), 10);
+      var pg = hxState.pages[pi]; if (!pg || !pg.slots[si]) return;
+      pg.slots[si].label = String(t.value || '').slice(0, 24);
+      hxSyncPreviewLabel(pi, si);
+      hxSyncLabelChips(pi, si);
+      hxInvalidate();
+    }
+  }
+  function hxOnBodyChange(e) {
+    var t = e.target; if (!t || !hxState) return;
+    if (t.classList && t.classList.contains('hx-song')) {
+      var slotEl = t.closest('.hx-slot'), pageEl = t.closest('.hx-page');
+      if (!slotEl || !pageEl) return;
+      var pi = parseInt(pageEl.getAttribute('data-pi'), 10), si = parseInt(slotEl.getAttribute('data-si'), 10);
+      hxSetSong(pi, si, t.value);
+    }
+  }
+
+  // ── 파일 만들기 (이미지 바이트는 곡마다 한 번만 읽어 캐시) ─────────────
+  function hxInvalidate(prebuild) {
+    hxGen++;
+    hxBuild = { bytes: null, fileName: '', gen: -1 };
+    hxSyncFoot();
+    if (!hxState) return;
+    if (hxPreTimer) { clearTimeout(hxPreTimer); hxPreTimer = null; }
+    if (prebuild !== false) {
+      hxPreTimer = setTimeout(function () {
+        hxPreTimer = null;
+        hxBuildFile().catch(function () {});
+      }, 700);
+    }
+  }
+  async function hxBuildFile() {
+    if (!hxState) throw new Error('편집기가 열려 있지 않아요');
+    if (hxBuild.bytes && hxBuild.gen === hxGen) return hxBuild;
+    var gen = hxGen;
+    var H = window.__psv70Hwpx;
+    if (!H) throw new Error('한글 생성기를 찾을 수 없어요');
+    if (!hxSongCount()) throw new Error('곡을 한 개 이상 넣어 주세요');
+    var st = hxState;
+    if (!st.imgs) st.imgs = {};
+    async function imgFor(songId) {
+      if (st.imgs[songId]) return st.imgs[songId];
+      var sg = st.byId[songId]; if (!sg) return null;
+      var im = await H.dataUrlToImage(sg.sheetUrl, songId, sg.title || '');
+      st.imgs[songId] = im;
+      return im;
+    }
+    var pages = [];
+    for (var i = 0; i < st.pages.length; i++) {
+      var pg = st.pages[i], slots = [];
+      for (var c = 0; c < pg.cols; c++) {
+        var s = pg.slots[c] || {};
+        var im = null;
+        if (s.songId) {
+          try {
+            var raw = await imgFor(s.songId);
+            var sg = st.byId[s.songId];
+            // 한글 개체 설명(shapeComment)에는 '라벨 — 곡제목' 이 들어간다
+            im = { key: raw.key, mime: raw.mime, bytes: raw.bytes, w: raw.w, h: raw.h, caption: ((s.label ? s.label + ' ' : '') + ((sg && sg.title) || raw.caption || '')).trim() };
+          } catch (e) { im = null; }
+        }
+        slots.push({ label: s.label || '', image: im });
+      }
+      pages.push({ cols: pg.cols, slots: slots });
+    }
+    var out = H.buildHwpx({ title: st.title, pages: pages });
+    var res = { bytes: out.bytes, fileName: H.safeFileName(st.title), gen: gen, pageCount: out.pageCount, imageCount: out.imageCount };
+    if (gen === hxGen) hxBuild = res;
+    return res;
+  }
+
+  function hxDownloadBlob(blob, name) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+      return true;
+    } catch (e) { return false; }
+  }
+  function hxSetBusy(on) { hxBusy = !!on; hxSyncFoot(); }
+
+  async function hxSave() {
+    if (hxBusy || !hxState || !hxSongCount()) return;
+    hxSetBusy(true);
+    try {
+      var b = await hxBuildFile();
+      var blob = new Blob([b.bytes], { type: 'application/hwp+zip' });
+      var ok = hxDownloadBlob(blob, b.fileName);
+      showToast(ok ? ('📥 한글 파일을 저장했어요 · ' + b.fileName) : '파일을 저장하지 못했어요 · 브라우저 다운로드 설정을 확인해 주세요', 3600);
+    } catch (e) {
+      showToast('한글 파일을 만들지 못했어요: ' + (e && e.message ? e.message : e), 3600);
+    }
+    hxSetBusy(false);
+  }
+
+  async function hxShare() {
+    if (hxBusy || !hxState || !hxSongCount()) return;
+    hxSetBusy(true);
+    var b;
+    try {
+      b = await hxBuildFile();
+    } catch (e) {
+      hxSetBusy(false);
+      showToast('한글 파일을 만들지 못했어요: ' + (e && e.message ? e.message : e), 3600);
+      return;
+    }
+    var blob = new Blob([b.bytes], { type: 'application/hwp+zip' });
+    var file = null;
+    try { file = new File([blob], b.fileName, { type: 'application/hwp+zip' }); } catch (e) { file = null; }
+    var canShareFiles = false;
+    try {
+      canShareFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+    } catch (e) { canShareFiles = false; }
+    if (canShareFiles) {
+      try {
+        await navigator.share({ files: [file], title: hxState.title || '찬양 콘티지', text: '한글(.hwpx) 찬양 콘티지' });
+        hxSetBusy(false);
+        showToast('공유 창에서 고른 곳으로 파일을 보냈어요', 3000);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') { hxSetBusy(false); return; }   // 사용자가 공유를 취소 — 성공이라고 하지 않는다
+        // 그 밖의 오류는 아래 다운로드 안내로 넘어간다
+      }
+    }
+    // 이 화면(일부 WebView 등)에서는 파일 공유를 지원하지 않는다 → 자동 저장 + 카톡으로 보내는 방법 한 줄 안내
+    var ok = hxDownloadBlob(blob, b.fileName);
+    hxSetBusy(false);
+    if (ok) showToast('이 화면에서는 카톡으로 바로 보내지 못해 파일을 저장했어요 · 카톡 채팅방 → ＋ → 파일에서 방금 받은 “' + b.fileName + '”를 고르세요 (공유 창이 뜨면 카카오톡을 선택)', 9000);
+    else showToast('카톡 공유를 지원하지 않아요 · 파일도 저장하지 못했어요', 4000);
+  }
+
+  // ── 열기 ────────────────────────────────────────────────────────────────
+  function hxOpen(origin) {
+    var songs = hxEligibleSongs();
+    if (!songs.length) { showToast('먼저 내 기기에 악보를 담아 주세요 · 악보가 있는 곡만 A4 한글 콘티지에 넣을 수 있어요', 3600); return; }
+    var byId = {}; songs.forEach(function (s) { byId[s.id] = s; });
+    var ids = [];
+    if (origin === 'medley') {
+      try { var m = currentMedley(loadMedleyStore()); if (m && m.items) ids = m.items.map(function (it) { return it.songId; }); } catch (e) {}
+    } else {
+      try { ids = getSetlist(); } catch (e) {}
+    }
+    ids = ids.filter(function (id) { return !!byId[id]; });
+    var title = hxLastTitle[origin] || hxDefaultTitle(origin);
+    // 처음엔 3곡/장으로 나눠 보여 준다 (묶음·콘티 순서 그대로, 라벨은 찬양_1) …)
+    var pages = [], page = null;
+    ids.forEach(function (id, i) {
+      if (i % 3 === 0) { page = hxMakePage(3); pages.push(page); }
+      page.slots[i % 3] = { songId: id, label: '찬양_' + (i + 1) + ')' };
+    });
+    if (!pages.length) pages.push(hxMakePage(3));
+    hxState = { origin: origin === 'medley' ? 'medley' : 'worship', title: title, pages: pages, songs: songs, byId: byId, imgs: {} };
+    hxGen++;
+    hxBuild = { bytes: null, fileName: '', gen: -1 };
+    if (hxPreTimer) { clearTimeout(hxPreTimer); hxPreTimer = null; }
+    openModal('hwpxModal');
+    hxRender();
+    hxInvalidate();
+  }
+
+  function initV70Hwpx() {
+    var body = document.getElementById('hxBody');
+    if (body) {
+      body.addEventListener('click', hxOnBodyClick);
+      body.addEventListener('input', hxOnBodyInput);
+      body.addEventListener('change', hxOnBodyChange);
+    }
+    var sb = document.getElementById('hxSaveBtn'); if (sb) sb.onclick = hxSave;
+    var sh = document.getElementById('hxShareBtn'); if (sh) sh.onclick = hxShare;
+    // [📄 A4 한글(.hwpx) 콘티지] 입구 버튼 (묶음 찬양 모달 · 예배 모드 시작 화면 — 내용이 다시 그려져도 살아남도록 문서 위임)
+    document.addEventListener('click', function (e) {
+      var op = e.target && e.target.closest ? e.target.closest('[data-hx-open]') : null;
+      if (!op) return;
+      e.preventDefault();
+      hxOpen(op.getAttribute('data-hx-open') || 'worship');
+    });
+    hxState = null;
+  }
+
+  initV70Hwpx();
+
 })();
 </script>
 <script>
